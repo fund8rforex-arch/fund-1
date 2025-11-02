@@ -1,0 +1,445 @@
+
+> propfirm-backend@1.0.0 start
+> node server.js
+
+⚠️  Using Supabase ANON key (RLS applies) - set SUPABASE_SERVICE_ROLE_KEY for full access
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com',
+  'http://localhost:5173'
+]
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5000
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Supabase Connected
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
+
+> propfirm-backend@1.0.0 start
+> node server.js
+
+⚠️  Using Supabase ANON key (RLS applies) - set SUPABASE_SERVICE_ROLE_KEY for full access
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com',
+  'http://localhost:5173'
+]
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5000
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Supabase Connected
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
+
+> propfirm-backend@1.0.0 start
+> node server.js
+
+⚠️  Using Supabase ANON key (RLS applies) - set SUPABASE_SERVICE_ROLE_KEY for full access
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com',
+  'http://localhost:5173'
+]
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5000
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Supabase Connected
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
+
+> propfirm-backend@1.0.0 start
+> node server.js
+
+file:///Users/anchalsharma/Downloads/project%2019/backend/server.js:14
+import path from 'path';
+^^^^^^^^^^^
+
+SyntaxError: Identifier 'path' has already been declared
+    at compileSourceTextModule (node:internal/modules/esm/utils:351:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:107:18)
+    at #translate (node:internal/modules/esm/loader:546:12)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:593:27)
+    at async #link (node:internal/modules/esm/module_job:180:19)
+
+Node.js v24.4.1
+
+> propfirm-backend@1.0.0 start
+> node server.js
+
+⚠️  Using Supabase ANON key (RLS applies) - set SUPABASE_SERVICE_ROLE_KEY for full access
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com',
+  'http://localhost:5173'
+]
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5000
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Supabase Connected
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
+
+> propfirm-backend@1.0.0 start
+> node server.js
+
+⚠️  Using Supabase ANON key (RLS applies) - set SUPABASE_SERVICE_ROLE_KEY for full access
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com',
+  'http://localhost:5173'
+]
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5000
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Supabase Connected
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
+
+> propfirm-backend@1.0.0 start
+> node server.js
+
+⚠️  Using Supabase ANON key (RLS applies) - set SUPABASE_SERVICE_ROLE_KEY for full access
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com',
+  'http://localhost:5173'
+]
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5000
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Supabase Connected
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
+
+> propfirm-backend@1.0.0 start
+> node --env-file=../.env server.js
+
+✅ Using Supabase SERVICE ROLE key (bypasses RLS)
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com',
+  'http://localhost:5173'
+]
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5000
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Supabase Connected
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
+SIGTERM signal received: closing HTTP server
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Using Supabase SERVICE ROLE key (bypasses RLS)
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com'
+]
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5000
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Not Configured
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Using Supabase SERVICE ROLE key (bypasses RLS)
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com'
+]
+⚠️  Port 5000 is already in use
+🔄 Trying port 5001...
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5001
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Not Configured
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
+✅ Server started on alternative port 5001
+💡 Update your frontend VITE_API_URL to: http://localhost:5001/api
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Using Supabase SERVICE ROLE key (bypasses RLS)
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+[DEBUG] Loaded SMTP_PASSWORD: taaacfxyuztonswc
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com'
+]
+⚠️  Port 5000 is already in use
+🔄 Trying port 5001...
+⚠️  Port 5001 is also in use
+🔄 Trying port 5002...
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5002
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Not Configured
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
+✅ Server started on alternative port 5002
+💡 Update your frontend VITE_API_URL to: http://localhost:5002/api
+✅ Using Supabase SERVICE ROLE key (bypasses RLS)
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+[DEBUG] Loaded SMTP_PASSWORD: taaacfxyuztonswc
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com'
+]
+⚠️  Port 5000 is already in use
+🔄 Trying port 5001...
+⚠️  Port 5001 is also in use
+🔄 Trying port 5002...
+⚠️  Port 5002 is also in use
+🔄 Trying port 5003...
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5003
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Not Configured
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
+✅ Server started on alternative port 5003
+💡 Update your frontend VITE_API_URL to: http://localhost:5003/api
+SIGTERM signal received: closing HTTP server
+SIGTERM signal received: closing HTTP server
+SIGTERM signal received: closing HTTP server
+SIGTERM signal received: closing HTTP server
+✅ Using Supabase SERVICE ROLE key (bypasses RLS)
+✅ Triple database configuration loaded (NEW + OLD + BOLT)
+⚠️  MetaAPI is currently disabled (using mock API)
+✅ Email service configured with SMTP
+   Host: smtp.gmail.com
+   User: fund8r.forex@gmail.com
+✅ Monitoring service loaded
+🔐 CORS allowed origins: [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+  'https://fund8r.onrender.com',
+  'https://fund8r-frontend.onrender.com',
+  'https://fund8r.com',
+  'https://www.fund8r.com',
+  'http://fund8r.com',
+  'http://www.fund8r.com'
+]
+
+============================================================
+🚀 Fund8r Backend Server
+============================================================
+📡 Port: 5000
+📊 Frontend: http://localhost:5173
+🔒 Environment: development
+🗄️ Database: Not Configured
+📧 Email: SMTP Configured
+============================================================
+✅ Server ready for requests
+
