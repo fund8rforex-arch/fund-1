@@ -1730,9 +1730,11 @@ function AffiliatesSection({ user }: { user: any }) {
   const [payoutHistory, setPayoutHistory] = useState<any[]>([]);
 
   useEffect(() => {
-    fetchAffiliateData();
-    fetchPayoutHistory();
-  }, []);
+    if (user) {
+      fetchAffiliateData();
+      fetchPayoutHistory();
+    }
+  }, [user]);
 
   async function fetchAffiliateData() {
     try {

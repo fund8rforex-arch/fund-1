@@ -87,37 +87,7 @@ app.options('*', cors({
   maxAge: 86400
 }));
 
-app.use(cors({
-  origin: function(origin, callback) {
-    // Allow requests with no origin (mobile apps, Postman, curl, etc.)
-    if (!origin) {
-      console.log('✅ CORS: Allowing request with no origin');
-      return callback(null, true);
-    }
-    
-    console.log('🔍 CORS: Checking origin:', origin);
-    
-    // Check if origin is in allowed list or is a Render/localhost domain or fund8r.com domain or bolt.host
-    if (allowedOrigins.includes(origin) ||
-        origin.endsWith('.onrender.com') ||
-        origin.includes('localhost') ||
-        origin.includes('fund8r.com') ||
-        origin.endsWith('.bolt.host')) {
-      console.log('✅ CORS: Allowing origin:', origin);
-      callback(null, true);
-    } else {
-      console.warn('⚠️  CORS: Unknown origin (allowing anyway):', origin);
-      callback(null, true); // Allow anyway for now, but log it
-    }
-  },
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin', 'Access-Control-Request-Method', 'Access-Control-Request-Headers'],
-  exposedHeaders: ['Content-Length', 'X-JSON'],
-  maxAge: 86400, // 24 hours
-  preflightContinue: false,
-  optionsSuccessStatus: 204
-}));
+app.use(cors());
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

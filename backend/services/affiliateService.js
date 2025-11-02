@@ -164,12 +164,13 @@ class AffiliateService {
         .reduce((sum, c) => sum + c.amount, 0);
 
       return {
-        ...affiliate,
+        affiliate_code: affiliate.affiliate_code,
         total_referrals: referrals.length,
         active_referrals: referrals.filter(r => r.status === 'completed').length,
-        pending_earnings: pendingEarnings,
-        paid_earnings: paidEarnings,
+        total_earnings: affiliate.total_earnings,
         available_balance: affiliate.total_earnings - paidEarnings,
+        pending_earnings: pendingEarnings,
+        paid_earnings: paidEarnings
       };
     } catch (error) {
       console.error('Error getting affiliate stats:', error);
