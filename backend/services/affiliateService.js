@@ -89,7 +89,13 @@ class AffiliateService {
 
       if (!referral) return;
 
-      const commissionAmount = payment.amount * (referral.affiliates.commission_rate / 100);
+      const { data: referrals } = await supabase
+        .from('referrals')
+        .select('id')
+        .eq('affiliate_id', referral.affiliate_id);
+
+      const commissionRate = referrals.length >= 50 ? 20 : 10;
+      const commissionAmount = payment.amount * (commissionRate / 100);
 
       await supabase.from('commissions').insert({
         affiliate_id: referral.affiliate_id,
@@ -158,15 +164,12 @@ class AffiliateService {
         .reduce((sum, c) => sum + c.amount, 0);
 
       return {
-        affiliate,
-        referrals,
-        commissions,
-        stats: {
-          total_referrals: referrals.length,
-          pending_earnings: pendingEarnings,
-          paid_earnings: paidEarnings,
-          total_earnings: affiliate.total_earnings
-        }
+        ...affiliate,
+        total_referrals: referrals.length,
+        active_referrals: referrals.filter(r => r.status === 'completed').length,
+        pending_earnings: pendingEarnings,
+        paid_earnings: paidEarnings,
+        available_balance: affiliate.total_earnings - paidEarnings,
       };
     } catch (error) {
       console.error('Error getting affiliate stats:', error);
