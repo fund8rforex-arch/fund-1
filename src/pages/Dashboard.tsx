@@ -1737,7 +1737,8 @@ function AffiliatesSection({ user }: { user: any }) {
   async function fetchAffiliateData() {
     try {
       // First, create affiliate account if doesn't exist
-      const createRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/affiliates/create`, {
+      console.log('Fetching affiliate data for user:', user.id);
+      const createRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/affiliates/create`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: user.id })
@@ -1746,7 +1747,7 @@ function AffiliatesSection({ user }: { user: any }) {
       const createData = await createRes.json();
       
       // Then fetch stats
-      const statsRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/affiliates/stats/${user.id}`);
+      const statsRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/affiliates/stats/${user.id}`);
       const statsData = await statsRes.json();
       
       if (statsData.success) {
@@ -1761,7 +1762,7 @@ function AffiliatesSection({ user }: { user: any }) {
 
   async function fetchPayoutHistory() {
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/affiliates/payouts/${user.id}`);
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/affiliates/payouts/${user.id}`);
       const data = await res.json();
       if (data.success) {
         setPayoutHistory(data.data);
@@ -1786,7 +1787,7 @@ function AffiliatesSection({ user }: { user: any }) {
 
     setPayoutLoading(true);
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/affiliates/request-payout`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/affiliates/request-payout`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
