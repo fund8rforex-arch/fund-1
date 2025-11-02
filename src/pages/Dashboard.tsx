@@ -62,8 +62,34 @@ export default function Dashboard() {
     checkAuth();
   }, []);
 
+  useEffect(() => {
+    const script1 = document.createElement('script');
+    script1.innerHTML = `window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}`;
+    document.head.appendChild(script1);
+
+    const script2 = document.createElement('script');
+    script2.id = 'zsiqscript';
+    script2.src = 'https://salesiq.zohopublic.in/widget?wc=siqa59170b55f5b439a77afcfd82324668581ea9b8cea71b73efd2b3de89f00dd8f';
+    script2.defer = true;
+    document.head.appendChild(script2);
+
+    return () => {
+      // Find and remove the scripts
+      const scripts = document.getElementsByTagName('script');
+      for (let i = scripts.length - 1; i >= 0; i--) {
+        const script = scripts[i];
+        if (script.id === 'zsiqscript' || (script.innerHTML && script.innerHTML.includes('$zoho.salesiq'))) {
+          if (script.parentNode) {
+            script.parentNode.removeChild(script);
+          }
+        }
+      }
+    };
+  }, []);
+
   async function checkAuth() {
     try {
+      if (!supabase) return;
       const {
         data: { user },
       } = await supabase.auth.getUser();
@@ -200,6 +226,7 @@ function OverviewSection({ user }: { user: any }) {
   async function fetchData() {
     try {
       // Fetch user's friendly_id from user_profile
+      if (!supabase) return;
       const { data: userProfile } = await supabase
         .from('user_profile')
         .select('friendly_id')
@@ -210,6 +237,7 @@ function OverviewSection({ user }: { user: any }) {
       console.log('User friendly_id:', friendlyId);
 
       // Load challenges
+      if (!supabase) return;
       const { data: rawChallenges, error: challengesError } = await supabase
         .from('user_challenges')
         .select('*')
@@ -223,6 +251,7 @@ function OverviewSection({ user }: { user: any }) {
       console.log('Loaded challenges:', rawChallenges);
 
       // Load challenge types
+      if (!supabase) return;
       const { data: challengeTypes, error: typesError } = await supabase
         .from('challenge_types')
         .select('*');
@@ -351,6 +380,7 @@ function OverviewSection({ user }: { user: any }) {
       });
 
       // Create contract record
+      if (!supabase) return;
       const { error: contractError } = await supabase
         .from('contracts')
         .insert({
@@ -370,6 +400,7 @@ function OverviewSection({ user }: { user: any }) {
       }
 
       // Update user_challenges
+      if (!supabase) return;
       const { error } = await supabase
         .from('user_challenges')
         .update({
@@ -397,6 +428,7 @@ function OverviewSection({ user }: { user: any }) {
 
   const generatePurchaseCertificate = async (challenge: any) => {
     try {
+      if (!supabase) return;
       const { error } = await supabase
         .from('downloads')
         .insert({
@@ -787,16 +819,16 @@ function OverviewSection({ user }: { user: any }) {
                     </div>
                     <div
                       className={`text-sm ${
-                        parseFloat(account.current_balance) >= parseFloat(account.initial_balance)
+                        parseFloat(account.current_balance) >= parseFloat(account.account_size)
                           ? 'text-neon-green'
                           : 'text-red-400'
                       }`}
                     >
-                      {parseFloat(account.current_balance) >= parseFloat(account.initial_balance)
+                      {parseFloat(account.current_balance) >= parseFloat(account.account_size)
                         ? '+'
                         : ''}
                       $
-                      {(parseFloat(account.current_balance) - parseFloat(account.initial_balance)).toLocaleString()}
+                      {(parseFloat(account.current_balance) - parseFloat(account.account_size)).toLocaleString()}
                     </div>
                   </div>
                 </div>
@@ -875,6 +907,7 @@ function AnalyticsSection({ user }: { user: any }) {
 
   async function fetchAccounts() {
     try {
+      if (!supabase) return;
       const { data: challenges } = await supabase
         .from('user_challenges')
         .select('*')
@@ -943,7 +976,7 @@ function AnalyticsSection({ user }: { user: any }) {
     }
   }
 
-  const selectedAccount = mt5Accounts.find(a => a.account_id === selectedAccountId);
+  const selectedAccount = mt5Accounts.find(a => a.id === selectedAccountId);
 
   return (
     <div className="relative min-h-screen">
@@ -1030,8 +1063,8 @@ function AnalyticsSection({ user }: { user: any }) {
                 className="w-full max-w-md px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:border-electric-blue focus:outline-none"
               >
                 {mt5Accounts.map(acc => (
-                  <option key={acc.account_id} value={acc.account_id} className="bg-deep-space">
-                    MT5 #{acc.mt5_login} - ${parseFloat(acc.account_size).toLocaleString()}
+                  <option key={acc.id} value={acc.id} className="bg-deep-space">
+                    MT5 #{acc.login} - ${parseFloat(acc.accountSize).toLocaleString()}
                   </option>
                 ))}
               </select>
@@ -1235,10 +1268,10 @@ function AnalyticsSection({ user }: { user: any }) {
                 <li>• Your account is active and properly configured</li>
                 <li>• You have a stable internet connection</li>
             </ul>
-            <button
-              onClick={() => fetchRealTimeData()}
-              className="mt-6 px-6 py-3 bg-gradient-to-r from-electric-blue to-neon-purple rounded-lg font-semibold hover:scale-105 transition-transform"
-            >
+          <button
+            onClick={fetchRealTimeData}
+            className="px-6 py-3 bg-gradient-to-r from-neon-green to-electric-blue rounded-lg font-semibold hover:scale-105 transition-transform"
+          >
               Retry Connection
             </button>
           </div>
@@ -1317,6 +1350,7 @@ function ContractsSection({ user }: { user: any }) {
 
   async function fetchContracts() {
     try {
+      if (!supabase) return;
       const { data: challenges, error: challengesError } = await supabase
         .from('user_challenges')
         .select('*')
@@ -1327,6 +1361,7 @@ function ContractsSection({ user }: { user: any }) {
       if (challengesError) throw challengesError;
 
       // Get challenge types separately
+      if (!supabase) return;
       const { data: challengeTypes, error: typesError } = await supabase
         .from('challenge_types')
         .select('*');
@@ -1452,6 +1487,7 @@ function LeaderboardSection({ user }: { user: any }) {
 
   async function fetchLeaderboard() {
     try {
+      if (!supabase) return;
       const { data, error } = await supabase.rpc('get_leaderboard');
 
       if (error) {
@@ -1557,6 +1593,7 @@ function BillingSection({ user }: { user: any }) {
 
   async function fetchTransactions() {
     try {
+      if (!supabase) return;
       const { data, error } = await supabase
         .from('payments')
         .select('*')
@@ -1922,9 +1959,11 @@ function DownloadsSection() {
 
   async function fetchDownloads() {
     try {
+      if (!supabase) return;
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
 
+      if (!supabase) return;
       let query = supabase
         .from('downloads')
         .select('*')
@@ -1947,6 +1986,7 @@ function DownloadsSection() {
 
   async function handleDownload(doc: any) {
     try {
+      if (!supabase) return;
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
 
@@ -1961,6 +2001,7 @@ function DownloadsSection() {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
+      if (!supabase) return;
       await supabase
         .from('downloads')
         .update({ download_count: (doc.download_count || 0) + 1 })
@@ -1993,6 +2034,7 @@ function DownloadsSection() {
 
   async function generateTestCertificate() {
     try {
+      if (!supabase) return;
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
         alert('No user logged in');
@@ -2682,6 +2724,7 @@ function SupportSection({ user }: { user: any }) {
 
     setLoading(true);
     try {
+      if (!supabase) return;
       const { data, error } = await supabase
         .from('support_tickets')
         .select('*')
@@ -2702,6 +2745,7 @@ function SupportSection({ user }: { user: any }) {
 
   const fetchTicketMessages = async (ticketId: string) => {
     try {
+      if (!supabase) return;
       const { data: ticket, error: ticketError } = await supabase
         .from('support_tickets')
         .select('*')
