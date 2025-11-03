@@ -272,5 +272,90 @@ export const apiService = {
     } catch (error: any) {
       return { success: false, error: error.message };
     }
+  },
+
+  // Mini Challenge APIs
+  async getMiniChallengeTemplates() {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token;
+
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/mini-challenge/templates`, {
+        headers: {
+          'Authorization': token ? `Bearer ${token}` : '',
+          'Content-Type': 'application/json'
+        }
+      });
+
+      const result = await response.json();
+      return result;
+    } catch (error: any) {
+      console.error('Error fetching mini challenge templates:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  async enrollMiniChallenge(userId: string, templateId: string) {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token;
+
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/mini-challenge/enroll`, {
+        method: 'POST',
+        headers: {
+          'Authorization': token ? `Bearer ${token}` : '',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ userId, templateId })
+      });
+
+      const result = await response.json();
+      return result;
+    } catch (error: any) {
+      console.error('Error enrolling in mini challenge:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  async getMiniChallengeRun(userId: string) {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token;
+
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/mini-challenge/run/${userId}`, {
+        headers: {
+          'Authorization': token ? `Bearer ${token}` : '',
+          'Content-Type': 'application/json'
+        }
+      });
+
+      const result = await response.json();
+      return result;
+    } catch (error: any) {
+      console.error('Error fetching mini challenge run:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  async redeemMiniChallengeOffer(userId: string, runId: string) {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token;
+
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/mini-challenge/redeem`, {
+        method: 'POST',
+        headers: {
+          'Authorization': token ? `Bearer ${token}` : '',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ userId, runId })
+      });
+
+      const result = await response.json();
+      return result;
+    } catch (error: any) {
+      console.error('Error redeeming mini challenge offer:', error);
+      return { success: false, error: error.message };
+    }
   }
 };

@@ -2,7 +2,6 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import AnimatedBackground from '../components/AnimatedBackground';
 import Hero3DBackground from '../components/Hero3DBackground';
-import PricingCard from '../components/PricingCard';
 import StatCard from '../components/StatCard';
 import FeatureCard from '../components/FeatureCard';
 import TestimonialCard from '../components/TestimonialCard';
@@ -54,6 +53,10 @@ export default function Home() {
               <a href="/signup" className="btn-gradient flex items-center space-x-2 group">
                 <span>Start Your Challenge</span>
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
+              </a>
+              <a href="/mini-challenge" className="px-8 py-4 glass-card rounded-lg font-semibold text-lg hover:border-neon-green/50 transition-all flex items-center space-x-2">
+                <span>Try Free Mini Challenge</span>
+                <span className="text-xs bg-neon-green/20 text-neon-green px-2 py-1 rounded">FREE</span>
               </a>
               <a href="#how-it-works" className="px-8 py-4 glass-card rounded-lg font-semibold text-lg hover:border-electric-blue/50 transition-all">
                 See How It Works

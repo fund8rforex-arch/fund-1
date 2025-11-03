@@ -341,9 +341,18 @@ export default function ChallengeTypes() {
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
               Choose Your <GradientText>Challenge Type</GradientText>
             </h1>
-            <p className="text-xl text-gray-400">
+            <p className="text-xl text-gray-400 mb-6">
               {challenges.length} unique challenges designed for different trading styles. Find your perfect match.
             </p>
+            
+            <a 
+              href="/mini-challenge"
+              className="inline-flex items-center space-x-3 px-6 py-3 bg-gradient-to-r from-neon-green/20 to-electric-blue/20 border-2 border-neon-green/50 rounded-lg hover:border-neon-green transition-all group"
+            >
+              <span className="text-sm font-semibold">🎁 New to Fund8r?</span>
+              <span className="text-sm">Try our FREE Mini Challenge first!</span>
+              <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18} />
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">

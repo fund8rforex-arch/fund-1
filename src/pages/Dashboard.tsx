@@ -35,6 +35,8 @@ import NewSettings from '../components/dashboard/NewSettings';
 import Analytics3DBackground from '../components/dashboard/Analytics3DBackground';
 import AccountCard from '../components/dashboard/AccountCard';
 import { generateContractText } from '../config/contractText';
+import MiniChallengeWidget from '../components/dashboard/MiniChallengeWidget';
+import MiniChallengeConversionModal from '../components/dashboard/MiniChallengeConversionModal';
 
 type Section =
   | 'overview'
@@ -218,6 +220,8 @@ function OverviewSection({ user }: { user: any }) {
   const [copied, setCopied] = useState<string | null>(null);
   const [showContractModal, setShowContractModal] = useState(false);
   const [unsignedChallenge, setUnsignedChallenge] = useState<any>(null);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  const [completedRunId, setCompletedRunId] = useState<string | null>(null);
 
   useEffect(() => {
     fetchData();
@@ -453,6 +457,11 @@ function OverviewSection({ user }: { user: any }) {
     }
   };
 
+  const handleMiniChallengeUpgrade = (runId: string) => {
+    setCompletedRunId(runId);
+    setShowUpgradeModal(true);
+  };
+
   return (
     <div>
       {showContractModal && unsignedChallenge && (
@@ -602,6 +611,22 @@ function OverviewSection({ user }: { user: any }) {
           </div>
         </div>
       </div>
+
+      <div className="mb-8">
+        <MiniChallengeWidget 
+          userId={user.id} 
+          onUpgradeClick={handleMiniChallengeUpgrade}
+        />
+      </div>
+
+      {showUpgradeModal && completedRunId && (
+        <MiniChallengeConversionModal
+          isOpen={showUpgradeModal}
+          onClose={() => setShowUpgradeModal(false)}
+          runId={completedRunId}
+          discountPercentage={20}
+        />
+      )}
 
       {pendingChallenges.length > 0 && (
         <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-6 mb-6">
