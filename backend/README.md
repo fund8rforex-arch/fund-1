@@ -11,6 +11,7 @@ This is the backend monitoring system for the prop trading firm challenge platfo
 - Leaderboard and ranking system
 - Complete affiliate program with tracking and payouts
 - Copy trading detection
+- Mini challenges with conversion offers
 - RESTful API for frontend integration
 
 ## Setup
@@ -73,6 +74,17 @@ npm run dev
 - `PUT /api/notifications/:id/read` - Mark as read
 - `PUT /api/notifications/mark-all-read/:user_id` - Mark all as read
 - `DELETE /api/notifications/:id` - Delete notification
+
+### Mini Challenges
+- `GET /api/mini-challenges/templates` - Get all templates
+- `POST /api/mini-challenges/enroll` - Enroll user in challenge
+- `GET /api/mini-challenges/active` - Get active run
+- `GET /api/mini-challenges/progress/:runId` - Get progress history
+- `POST /api/mini-challenges/trades` - Submit trade update
+- `GET /api/mini-challenges/status/:runId` - Get run status
+- `GET /api/mini-challenges/offers` - Get user offers
+- `POST /api/mini-challenges/redeem-offer` - Redeem 20% discount offer
+- See [MINI_CHALLENGES_API.md](./MINI_CHALLENGES_API.md) for full documentation
 
 ## Monitoring System
 
