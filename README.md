@@ -186,13 +186,150 @@ VITE_JWT_SECRET=your-secret-min-32-chars
 
 ## ✅ Testing
 
-Test these workflows:
+### Integration Test Harness
+
+The project includes a comprehensive integration test suite covering end-to-end flows:
+
+#### Running Tests
+
+```bash
+# Run full integration suite (backend + frontend)
+npm run test:e2e
+
+# Run backend tests only
+npm run test:backend
+
+# Run frontend tests only
+npm run test
+
+# Watch mode for frontend tests
+npm run test:ui
+```
+
+#### Test Coverage
+
+**Backend Integration Tests** (Mocha + Chai + Supertest):
+- Mini challenge enrollment → completion → conversion
+- Second-chance offer issuance and redemption
+- Subscription purchase and challenge retry
+- Exit-intent offer acceptance flow
+- Email sequence scheduler with mocked SMTP
+
+**Frontend Integration Tests** (Vitest):
+- Challenge progress tracking
+- Notification display and management
+- Transaction history
+- User dashboard aggregations
+- Offer validation and expiration
+
+#### Seed Local Database
+
+Populate your local Supabase instance with test data:
+
+```bash
+# Seed with sample data
+npm run seed
+
+# Reset and seed fresh data
+npm run seed -- --reset
+
+# Or use the shell script directly
+./scripts/seed-local.sh
+./scripts/seed-local.sh --reset
+```
+
+The seed script creates:
+- 3 test users (2 regular users + 1 admin)
+- Mini challenges (completed and in-progress)
+- Standard challenges (active and breached)
+- Second chance offers
+- Subscriptions with retry credits
+- Exit intent offers
+- Notifications
+
+**Test Credentials:**
+- User 1: `testuser1@fund8r.com` / `TestPassword123!`
+- User 2: `testuser2@fund8r.com` / `TestPassword123!`
+- Admin: `admin@fund8r.com` / `AdminPassword123!`
+
+#### Local Supabase with Docker
+
+For complete local testing, run Supabase locally:
+
+```bash
+# Install Supabase CLI
+npm install -g supabase
+
+# Initialize Supabase (if not already done)
+supabase init
+
+# Start local Supabase instance
+supabase start
+
+# This will start:
+# - PostgreSQL database
+# - Supabase Studio (UI)
+# - Auth server
+# - Storage server
+# - Edge Functions runtime
+
+# Update .env with local credentials
+SUPABASE_URL=http://localhost:54321
+SUPABASE_ANON_KEY=<shown in output>
+SUPABASE_SERVICE_ROLE_KEY=<shown in output>
+
+# Apply migrations
+supabase db push
+
+# Seed test data
+npm run seed
+
+# Stop when done
+supabase stop
+```
+
+#### Test Architecture
+
+**Backend Tests** (`backend/tests/`):
+- `helpers.js` - Test utilities and mocked services
+- `fixtures.js` - Shared test data
+- `miniChallenge.test.js` - Mini challenge flow
+- `secondChance.test.js` - Second chance offers
+- `subscription.test.js` - Subscription management
+- `exitIntent.test.js` - Exit intent offers
+- `emailSequence.test.js` - Email scheduler
+
+**Frontend Tests** (`src/tests/`):
+- `setup.ts` - Test configuration
+- `fixtures.ts` - Mock data shapes
+- `integration.test.ts` - Frontend integration tests
+
+**Mocking Strategy:**
+- External services (MT5, SMTP) are fully mocked
+- No real network calls during tests
+- Deterministic test data for consistent results
+- Automatic cleanup after each test run
+
+#### Continuous Integration
+
+Tests are CI-ready and can be run in automated pipelines:
+- All tests clean up created data
+- Tests can run in parallel
+- Environment-agnostic (works with remote or local Supabase)
+- Comprehensive error reporting
+
+### Manual Testing Workflows
+
+Test these user workflows:
 - User registration
 - Login
 - Dashboard access
-- Challenge data display
+- Challenge enrollment
+- Challenge completion
 - Rule monitoring (automatic)
-- Email logging
+- Email notifications
+- Second chance offers
+- Subscription management
 
 ## 🔮 Future Enhancements
 

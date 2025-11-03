@@ -8,7 +8,9 @@
     "start": "node --env-file=../.env server.js",
     "dev": "nodemon --env-file=../.env server.js",
     "test": "node test-connection.js",
-    "test:email": "node SendTestEmail.js"
+    "test:email": "node SendTestEmail.js",
+    "test:integration": "NODE_ENV=test mocha tests/**/*.test.js --timeout 10000 --exit",
+    "test:integration:watch": "NODE_ENV=test mocha tests/**/*.test.js --timeout 10000 --watch"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.39.0",
@@ -33,7 +35,11 @@
     "xss-clean": "^0.1.4"
   },
   "devDependencies": {
-    "nodemon": "^3.0.2"
+    "nodemon": "^3.0.2",
+    "mocha": "^10.8.2",
+    "chai": "^5.1.2",
+    "supertest": "^7.0.0",
+    "sinon": "^19.0.2"
   },
   "engines": {
     "node": ">=18.0.0"
