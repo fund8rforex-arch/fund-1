@@ -154,6 +154,20 @@ router.post('/purchase', async (req, res) => {
 
     if (error) throw error;
 
+    // Enroll user in during_challenge sequence
+    try {
+      const emailSequenceService = (await import('../services/emailSequenceService.js')).default;
+      await emailSequenceService.enrollUser(user_id, 'during_challenge', {
+        challenge_id: userChallenge.id,
+        challenge_code,
+        account_size
+      });
+      console.log(`User ${user_id} enrolled in during_challenge sequence`);
+    } catch (seqError) {
+      console.error('Failed to enroll in during_challenge sequence:', seqError);
+      // Don't fail the challenge creation
+    }
+
     res.json({ success: true, data: userChallenge });
   } catch (error) {
     console.error('Error creating challenge:', error);
@@ -281,6 +295,77 @@ router.post('/coupons/increment-usage', async (req, res) => {
     res.json({ success: true, data });
   } catch (error) {
     console.error('Error incrementing coupon usage:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
+
+// Update challenge status and trigger appropriate email sequence
+router.patch('/challenge/:challengeId/status', async (req, res) => {
+  try {
+    const { challengeId } = req.params;
+    const { status, user_id } = req.body;
+
+    if (!status) {
+      return res.status(400).json({
+        success: false,
+        error: 'Status is required'
+      });
+    }
+
+    // Update the challenge status
+    const { data: challenge, error } = await supabase
+      .from('user_challenges')
+      .update({
+        status,
+        updated_at: new Date().toISOString(),
+        ...(status === 'completed' && { end_date: new Date().toISOString() }),
+        ...(status === 'failed' && { end_date: new Date().toISOString() })
+      })
+      .eq('id', challengeId)
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    // Cancel during_challenge sequence if active
+    try {
+      const emailSequenceService = (await import('../services/emailSequenceService.js')).default;
+      await emailSequenceService.cancelEnrollment(challenge.user_id, 'during_challenge');
+    } catch (cancelError) {
+      console.error('Failed to cancel during_challenge sequence:', cancelError);
+    }
+
+    // Enroll in appropriate sequence based on status
+    if (status === 'completed' || status === 'passed') {
+      try {
+        const emailSequenceService = (await import('../services/emailSequenceService.js')).default;
+        await emailSequenceService.enrollUser(challenge.user_id, 'post_success', {
+          challenge_id: challengeId,
+          account_size: challenge.account_size
+        });
+        console.log(`User ${challenge.user_id} enrolled in post_success sequence`);
+      } catch (seqError) {
+        console.error('Failed to enroll in post_success sequence:', seqError);
+      }
+    } else if (status === 'failed') {
+      try {
+        const emailSequenceService = (await import('../services/emailSequenceService.js')).default;
+        await emailSequenceService.enrollUser(challenge.user_id, 'post_failure', {
+          challenge_id: challengeId,
+          account_size: challenge.account_size
+        });
+        console.log(`User ${challenge.user_id} enrolled in post_failure sequence`);
+      } catch (seqError) {
+        console.error('Failed to enroll in post_failure sequence:', seqError);
+      }
+    }
+
+    res.json({ success: true, data: challenge });
+  } catch (error) {
+    console.error('Error updating challenge status:', error);
     res.status(500).json({
       success: false,
       error: error.message

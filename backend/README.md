@@ -96,6 +96,125 @@ The system sends automated emails for:
 - Challenge passed congratulations
 - Daily progress reports
 
+## Email Sequence Engine
+
+The email sequence engine provides automated, multi-step email campaigns triggered by user actions. Sequences are managed through the database and processed by a scheduler.
+
+### Available Sequences
+
+1. **Welcome Sequence** (trigger: signup)
+   - Day 0: Welcome to Fund8r
+   - Day 3: Getting started guide
+   - Day 7: Pro tips from top traders
+
+2. **During Challenge** (trigger: challenge start)
+   - Day 1: First day check-in
+   - Day 3: Mid-challenge tips
+   - Week 1: Progress report
+   - Week 2: Keep up momentum
+
+3. **Post Failure** (trigger: challenge failure)
+   - Day 1: Learn and grow
+   - Day 3: Special comeback offer (20% off)
+   - Day 7: Success stories
+
+4. **Post Success** (trigger: challenge pass)
+   - Day 0: Congratulations message
+   - Day 7: Funded account best practices
+   - Day 14: Scale your trading
+
+5. **Re-engagement** (trigger: 30 days inactivity)
+   - Day 0: We miss you message
+   - Day 7: Exclusive comeback offer (25% off)
+   - Day 14: Last chance offer
+
+### Running the Email Sequence Scheduler
+
+The scheduler processes pending emails and checks for inactive users. It should be run periodically via cron or a task scheduler.
+
+**Manual execution:**
+```bash
+npm run sequences
+```
+
+**Recommended cron setup (every 15 minutes):**
+```bash
+*/15 * * * * cd /path/to/project/backend && npm run sequences >> logs/email-sequences.log 2>&1
+```
+
+**Alternative: Using node directly**
+```bash
+node scripts/run-email-sequences.js
+```
+
+### Integration Points
+
+The email sequence service automatically enrolls users at these points:
+
+1. **Signup/Email Verification** - `routes/Verification.js`
+   - Enrolls in welcome sequence when email is verified
+
+2. **Challenge Purchase** - `routes/challenges.js`
+   - Enrolls in during_challenge sequence on challenge creation
+
+3. **Challenge Status Update** - `routes/challenges.js`
+   - Enrolls in post_success or post_failure sequences
+   - Cancels during_challenge sequence
+
+4. **Inactivity Check** - `scripts/run-email-sequences.js`
+   - Runs daily at 10 AM
+   - Enrolls users inactive for 30+ days in re-engagement sequence
+
+### Idempotency
+
+The system ensures emails are never sent twice through:
+- Unique constraint on `email_sequence_logs` (enrollment_id, step_id)
+- Database function `get_pending_email_sends()` excludes already-sent emails
+- Enrollment status tracking (active, completed, cancelled)
+
+### Managing Sequences
+
+Sequences are configured in the database. To modify:
+
+**View all sequences:**
+```sql
+SELECT * FROM email_sequences;
+```
+
+**View steps for a sequence:**
+```sql
+SELECT s.* FROM email_sequence_steps s
+JOIN email_sequences seq ON s.sequence_id = seq.id
+WHERE seq.name = 'welcome'
+ORDER BY s.step_number;
+```
+
+**View active enrollments:**
+```sql
+SELECT e.*, u.email, seq.name as sequence_name
+FROM email_sequence_enrollments e
+JOIN auth.users u ON u.id = e.user_id
+JOIN email_sequences seq ON seq.id = e.sequence_id
+WHERE e.status = 'active'
+ORDER BY e.next_send_at;
+```
+
+**Manually enroll a user:**
+```javascript
+import emailSequenceService from './services/emailSequenceService.js';
+
+await emailSequenceService.enrollUser(
+  'user-uuid',
+  'welcome',
+  { email: 'user@example.com' }
+);
+```
+
+**Cancel a user's enrollment:**
+```javascript
+await emailSequenceService.cancelEnrollment('user-uuid', 'welcome');
+```
+
 ## Environment Variables
 
 Required variables:
