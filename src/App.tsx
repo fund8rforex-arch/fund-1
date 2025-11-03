@@ -25,6 +25,7 @@ import Support from './pages/Support';
 import TestEmails from './pages/TestEmails';
 import SystemTest from './pages/SystemTest';
 import EmailVerification from './pages/EmailVerification';
+import CartPage from './pages/CartPage';
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/challenge-types" element={<ChallengeTypes />} />
+        <Route path="/cart" element={<CartPage />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Zap, Trophy, CreditCard, Flame, TrendingUp, Crown, CheckCircle, X, ArrowRight, DollarSign } from 'lucide-react';
+import { Zap, Trophy, CreditCard, Flame, TrendingUp, Crown, CheckCircle, X, ArrowRight, DollarSign, ShoppingCart } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import GradientText from '../components/ui/GradientText';
 import { supabase } from '../lib/db';
+import { CartItem } from '../services/cartService';
 
 interface ChallengeType {
   id: string;
@@ -321,6 +322,53 @@ export default function ChallengeTypes() {
     };
 
     navigate('/signup', { state: navState });
+  };
+
+  const handleAddToCart = (tier: PricingTier) => {
+    if (!selectedChallenge) return;
+
+    // Create cart item
+    const cartItem: CartItem = {
+      challenge_type: selectedChallenge.challenge_code,
+      challenge_name: selectedChallenge.challenge_name,
+      account_size: tier.account_size,
+      price: tier.discount_price
+    };
+
+    // Get existing cart from localStorage
+    let cart: CartItem[] = [];
+    try {
+      const savedCart = localStorage.getItem('shopping_cart');
+      if (savedCart) {
+        cart = JSON.parse(savedCart);
+      }
+    } catch (error) {
+      console.error('Error loading cart:', error);
+    }
+
+    // Check if item already exists
+    const existingIndex = cart.findIndex(
+      item => item.challenge_type === cartItem.challenge_type && 
+              item.account_size === cartItem.account_size
+    );
+
+    if (existingIndex >= 0) {
+      // Item already in cart, show message
+      alert('This challenge is already in your cart!');
+      return;
+    }
+
+    // Add to cart
+    cart.push(cartItem);
+
+    // Save to localStorage
+    localStorage.setItem('shopping_cart', JSON.stringify(cart));
+
+    // Dispatch event to update cart count in navbar
+    window.dispatchEvent(new Event('cartUpdated'));
+
+    // Navigate to cart
+    navigate('/cart');
   };
 
   if (loading) {
@@ -720,14 +768,23 @@ export default function ChallengeTypes() {
                     </div>
                   </div>
 
-                  <button
-                    onClick={() => handlePurchase(selectedTier)}
-                    className="w-full mt-6 py-4 btn-gradient text-xl font-bold flex items-center justify-center space-x-3 group"
-                  >
-                    <DollarSign size={24} />
-                    <span>Purchase Challenge - ${selectedTier.discount_price}</span>
-                    <ArrowRight size={24} className="group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  <div className="mt-6 grid grid-cols-2 gap-4">
+                    <button
+                      onClick={() => handleAddToCart(selectedTier)}
+                      className="py-4 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-lg font-bold flex items-center justify-center space-x-2 transition-colors group"
+                    >
+                      <ShoppingCart size={20} />
+                      <span>Add to Cart</span>
+                    </button>
+                    <button
+                      onClick={() => handlePurchase(selectedTier)}
+                      className="py-4 btn-gradient text-lg font-bold flex items-center justify-center space-x-2 group"
+                    >
+                      <DollarSign size={20} />
+                      <span>Buy Now</span>
+                      <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
                 </div>
               )}
 
