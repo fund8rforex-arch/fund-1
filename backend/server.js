@@ -27,6 +27,7 @@ import analyticsRoutes from './routes/analytics.js';
 import verificationRoutes from './routes/Verification.js';
 import emailRoutes from './routes/email.js';
 import usersRoutes from './routes/users.js';
+import miniChallengesRoutes from './routes/miniChallenges.js';
 
 
 // Import monitoring service with error handling
@@ -111,6 +112,7 @@ app.use('/api/analytics', analyticsRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/verification', verificationRoutes);
 app.use('/api/users', usersRoutes);
+app.use('/api/mini-challenges', miniChallengesRoutes);
 
 app.get('/health', (req, res) => {
   res.json({

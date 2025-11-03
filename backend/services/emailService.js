@@ -1385,6 +1385,332 @@ class EmailService {
       throw error;
     }
   }
+
+  async sendMiniChallengeStartEmail(userId, run, template) {
+    try {
+      if (!this.isConfigured || !this.transporter) {
+        console.log('📧 EMAIL SIMULATION - Mini Challenge Start Email');
+        console.log(`User ID: ${userId}`);
+        console.log(`Run ID: ${run.id}`);
+        console.log(`Template: ${template.template_name}`);
+        return;
+      }
+
+      const html = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <style>
+            body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+            .container { max-width: 600px; margin: 20px auto; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+            .header { background: linear-gradient(135deg, #10B981, #3B82F6); color: white; padding: 30px; text-align: center; }
+            .header h1 { margin: 0; font-size: 28px; }
+            .content { padding: 30px; }
+            .credentials-box { background: #f8f9fa; border: 2px solid #10B981; padding: 20px; margin: 20px 0; border-radius: 8px; }
+            .credentials-box h3 { margin-top: 0; color: #10B981; }
+            .credential-item { margin: 10px 0; font-family: monospace; background: white; padding: 10px; border-radius: 5px; }
+            .info-box { background: #EFF6FF; border-left: 4px solid #3B82F6; padding: 15px; margin: 20px 0; border-radius: 5px; }
+            .footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; font-size: 12px; }
+            .btn { display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #10B981, #3B82F6); color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1>🎉 Mini Challenge Started!</h1>
+              <p>${template.template_name}</p>
+            </div>
+            <div class="content">
+              <p>Congratulations! You've successfully enrolled in the <strong>${template.template_name}</strong>.</p>
+              
+              <div class="credentials-box">
+                <h3>📝 Your Trading Credentials</h3>
+                <div class="credential-item">
+                  <strong>Login:</strong> ${run.mt5_login}
+                </div>
+                <div class="credential-item">
+                  <strong>Password:</strong> ${run.mt5_password}
+                </div>
+                <div class="credential-item">
+                  <strong>Server:</strong> ${run.mt5_server}
+                </div>
+              </div>
+
+              <div class="info-box">
+                <h3>Challenge Details:</h3>
+                <ul>
+                  <li><strong>Duration:</strong> ${template.duration_days} days</li>
+                  <li><strong>Starting Balance:</strong> ${template.initial_balance.toLocaleString()}</li>
+                  <li><strong>Profit Target:</strong> ${template.profit_target_pct}% (${template.profit_target_amount})</li>
+                  <li><strong>Max Daily Loss:</strong> ${template.max_daily_loss_pct}%</li>
+                  <li><strong>Max Total Loss:</strong> ${template.max_total_loss_pct}%</li>
+                  <li><strong>Min Trading Days:</strong> ${template.min_trading_days}</li>
+                </ul>
+              </div>
+
+              <p>Complete this challenge successfully and unlock a <strong>${template.conversion_offer_pct}% discount</strong> on your first paid challenge!</p>
+
+              <a href="${process.env.FRONTEND_URL || 'https://fund8r.com'}/dashboard/mini-challenges" class="btn">View Dashboard</a>
+
+              <p>Good luck and happy trading!</p>
+              <p>Best regards,<br>The Fund8r Team</p>
+            </div>
+            <div class="footer">
+              <p>&copy; ${new Date().getFullYear()} Fund8r. All rights reserved.</p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `;
+
+      await this.transporter.sendMail({
+        from: `"Fund8r" <${process.env.SMTP_USER}>`,
+        to: userId,
+        subject: `🎉 Your Mini Challenge Has Started!`,
+        html
+      });
+
+      console.log(`✅ Mini challenge start email sent to ${userId}`);
+    } catch (error) {
+      console.error('Error sending mini challenge start email:', error);
+      throw error;
+    }
+  }
+
+  async sendMiniChallengeCompleteEmail(userId, run, profitTargetMet) {
+    try {
+      if (!this.isConfigured || !this.transporter) {
+        console.log('📧 EMAIL SIMULATION - Mini Challenge Complete Email');
+        console.log(`User ID: ${userId}`);
+        console.log(`Run ID: ${run.id}`);
+        console.log(`Profit Target Met: ${profitTargetMet}`);
+        return;
+      }
+
+      const html = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <style>
+            body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+            .container { max-width: 600px; margin: 20px auto; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+            .header { background: linear-gradient(135deg, #10B981, #059669); color: white; padding: 30px; text-align: center; }
+            .header h1 { margin: 0; font-size: 28px; }
+            .content { padding: 30px; }
+            .success-box { background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(5,150,105,0.1)); border: 2px solid #10B981; padding: 20px; margin: 20px 0; border-radius: 8px; text-align: center; }
+            .offer-box { background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; padding: 20px; margin: 20px 0; border-radius: 8px; text-align: center; }
+            .footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; font-size: 12px; }
+            .btn { display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #10B981, #059669); color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; font-weight: bold; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1>${profitTargetMet ? '🎊 Congratulations!' : '✅ Challenge Complete'}</h1>
+            </div>
+            <div class="content">
+              ${profitTargetMet ? `
+                <div class="success-box">
+                  <h2 style="color: #10B981; margin-top: 0;">You've Successfully Completed the Mini Challenge!</h2>
+                  <p style="font-size: 18px;">Your Profit: ${run.profit_loss?.toFixed(2) || '0.00'}</p>
+                </div>
+
+                <div class="offer-box">
+                  <h2 style="margin-top: 0;">🎁 Your Exclusive Reward</h2>
+                  <p style="font-size: 20px; font-weight: bold;">20% OFF Your First Paid Challenge!</p>
+                  <p>This exclusive offer is valid for 30 days.</p>
+                  <a href="${process.env.FRONTEND_URL || 'https://fund8r.com'}/dashboard/offers" class="btn">Claim Your Discount</a>
+                </div>
+
+                <p>You've proven your trading skills! Now it's time to take the next step with a funded challenge and unlock your full trading potential.</p>
+              ` : `
+                <p>Your mini challenge has been completed. While you didn't reach the profit target this time, you can always try again!</p>
+                <p>Review your performance and come back stronger.</p>
+              `}
+
+              <a href="${process.env.FRONTEND_URL || 'https://fund8r.com'}/dashboard/mini-challenges" class="btn">View Details</a>
+
+              <p>Best regards,<br>The Fund8r Team</p>
+            </div>
+            <div class="footer">
+              <p>&copy; ${new Date().getFullYear()} Fund8r. All rights reserved.</p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `;
+
+      await this.transporter.sendMail({
+        from: `"Fund8r" <${process.env.SMTP_USER}>`,
+        to: userId,
+        subject: profitTargetMet ? '🎊 Congratulations! Mini Challenge Passed!' : '✅ Mini Challenge Complete',
+        html
+      });
+
+      console.log(`✅ Mini challenge complete email sent to ${userId}`);
+    } catch (error) {
+      console.error('Error sending mini challenge complete email:', error);
+      throw error;
+    }
+  }
+
+  async sendMiniChallengeFailedEmail(userId, run, reason) {
+    try {
+      if (!this.isConfigured || !this.transporter) {
+        console.log('📧 EMAIL SIMULATION - Mini Challenge Failed Email');
+        console.log(`User ID: ${userId}`);
+        console.log(`Run ID: ${run.id}`);
+        console.log(`Reason: ${reason}`);
+        return;
+      }
+
+      const html = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <style>
+            body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+            .container { max-width: 600px; margin: 20px auto; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+            .header { background: linear-gradient(135deg, #EF4444, #DC2626); color: white; padding: 30px; text-align: center; }
+            .header h1 { margin: 0; font-size: 28px; }
+            .content { padding: 30px; }
+            .reason-box { background: #FEE2E2; border-left: 4px solid #EF4444; padding: 15px; margin: 20px 0; border-radius: 5px; }
+            .tips-box { background: #F3F4F6; border-left: 4px solid #3B82F6; padding: 15px; margin: 20px 0; border-radius: 5px; }
+            .footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; font-size: 12px; }
+            .btn { display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #3B82F6, #7C3AED); color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1>Mini Challenge Update</h1>
+            </div>
+            <div class="content">
+              <p>Unfortunately, your mini challenge has been closed due to a rule violation.</p>
+
+              <div class="reason-box">
+                <strong>Failure Reason:</strong>
+                <p>${reason}</p>
+              </div>
+
+              <div class="tips-box">
+                <h3 style="margin-top: 0;">💡 Tips for Next Time:</h3>
+                <ul>
+                  <li>Review and understand all trading rules before starting</li>
+                  <li>Implement proper risk management strategies</li>
+                  <li>Keep daily drawdown within limits</li>
+                  <li>Track your progress regularly</li>
+                  <li>Practice on a demo account first</li>
+                </ul>
+              </div>
+
+              <p>Don't give up! Learn from this experience and try again when you're ready. Every trader faces setbacks – what matters is how you learn and improve.</p>
+
+              <a href="${process.env.FRONTEND_URL || 'https://fund8r.com'}/mini-challenges" class="btn">Try Again</a>
+
+              <p>Best regards,<br>The Fund8r Team</p>
+            </div>
+            <div class="footer">
+              <p>&copy; ${new Date().getFullYear()} Fund8r. All rights reserved.</p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `;
+
+      await this.transporter.sendMail({
+        from: `"Fund8r" <${process.env.SMTP_USER}>`,
+        to: userId,
+        subject: '📋 Mini Challenge Update',
+        html
+      });
+
+      console.log(`✅ Mini challenge failed email sent to ${userId}`);
+    } catch (error) {
+      console.error('Error sending mini challenge failed email:', error);
+      throw error;
+    }
+  }
+
+  async sendMiniChallengeOfferEmail(userId, run, offer) {
+    try {
+      if (!this.isConfigured || !this.transporter) {
+        console.log('📧 EMAIL SIMULATION - Mini Challenge Offer Email');
+        console.log(`User ID: ${userId}`);
+        console.log(`Offer ID: ${offer.id}`);
+        console.log(`Discount: ${offer.discount_pct}%`);
+        return;
+      }
+
+      const html = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <style>
+            body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+            .container { max-width: 600px; margin: 20px auto; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+            .header { background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; padding: 30px; text-align: center; }
+            .header h1 { margin: 0; font-size: 32px; }
+            .content { padding: 30px; }
+            .offer-box { background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,215,0,0.1)); border: 3px solid #FFD700; padding: 30px; margin: 20px 0; border-radius: 10px; text-align: center; }
+            .discount-badge { font-size: 48px; font-weight: bold; color: #FFA500; margin: 20px 0; }
+            .footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; font-size: 12px; }
+            .btn { display: inline-block; padding: 15px 40px; background: linear-gradient(135deg, #10B981, #059669); color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; font-weight: bold; font-size: 18px; }
+            .expiry { color: #DC2626; font-weight: bold; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1>🎁 You've Earned a Reward!</h1>
+            </div>
+            <div class="content">
+              <p>Congratulations on completing your mini challenge!</p>
+
+              <div class="offer-box">
+                <h2 style="margin-top: 0;">Your Exclusive Discount</h2>
+                <div class="discount-badge">${offer.discount_pct}% OFF</div>
+                <p style="font-size: 18px;">Your First Paid Challenge</p>
+                <p class="expiry">⏰ Valid for 30 days</p>
+              </div>
+
+              <p>You've proven you have what it takes to trade profitably. Now take the next step and start trading with real funds!</p>
+
+              <p><strong>What's Next?</strong></p>
+              <ul>
+                <li>Choose your challenge type</li>
+                <li>Select your account size</li>
+                <li>Apply your exclusive ${offer.discount_pct}% discount at checkout</li>
+                <li>Start your funded trading journey!</li>
+              </ul>
+
+              <a href="${process.env.FRONTEND_URL || 'https://fund8r.com'}/challenges?offer=${offer.id}" class="btn">Claim Your Discount</a>
+
+              <p style="font-size: 12px; color: #666;">This offer expires on ${new Date(offer.expires_at).toLocaleDateString()}. Don't miss out!</p>
+
+              <p>Best regards,<br>The Fund8r Team</p>
+            </div>
+            <div class="footer">
+              <p>&copy; ${new Date().getFullYear()} Fund8r. All rights reserved.</p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `;
+
+      await this.transporter.sendMail({
+        from: `"Fund8r" <${process.env.SMTP_USER}>`,
+        to: userId,
+        subject: `🎁 Your ${offer.discount_pct}% Discount is Ready!`,
+        html
+      });
+
+      console.log(`✅ Mini challenge offer email sent to ${userId}`);
+    } catch (error) {
+      console.error('Error sending mini challenge offer email:', error);
+      throw error;
+    }
+  }
 }
 
 export default EmailService;
