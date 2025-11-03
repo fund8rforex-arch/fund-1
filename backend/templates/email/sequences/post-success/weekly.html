@@ -1,0 +1,86 @@
+{{> header}}
+
+<div class="greeting">Weekly Update: {{firstName}} 📊</div>
+
+<div class="message">
+  How's your first week as a funded trader going? We wanted to check in and see how you're performing with real capital!
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">This Week's P&L</div>
+    <div class="stat-value" style="color: {{#if isProfitable}}#38ef7d{{else}}#ff6b6b{{/if}}">{{weeklyPnL}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Your Share</div>
+    <div class="stat-value" style="color: #FFD700;">${{yourShare}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Trades This Week</div>
+    <div class="stat-value">{{weeklyTrades}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Win Rate</div>
+    <div class="stat-value">{{winRate}}%</div>
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+{{#if isProfitable}}
+<div class="highlight-box" style="border-color: rgba(56, 239, 125, 0.4);">
+  <div style="font-size: 20px; color: #38ef7d; font-weight: 700; margin-bottom: 15px;">
+    🎉 Great Week!
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    You're making profits with real capital! Keep up the excellent work. Remember to:
+    <ul style="margin-top: 15px; padding-left: 20px;">
+      <li>Stay disciplined—don't get overconfident</li>
+      <li>Stick to your proven strategy</li>
+      <li>Maintain proper risk management</li>
+      <li>Scale gradually as you gain confidence</li>
+    </ul>
+  </div>
+</div>
+{{else}}
+<div class="highlight-box" style="border-color: rgba(96, 165, 250, 0.4);">
+  <div style="font-size: 20px; color: #60A5FA; font-weight: 700; margin-bottom: 15px;">
+    💪 Keep Pushing!
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    Tough week? Don't worry—trading with real capital can feel different at first. Stay patient and trust your process:
+    <ul style="margin-top: 15px; padding-left: 20px;">
+      <li>Review what's working and what's not</li>
+      <li>Don't force trades—wait for quality setups</li>
+      <li>Remember: you passed the challenge for a reason</li>
+      <li>Focus on protection first, profits second</li>
+    </ul>
+  </div>
+</div>
+{{/if}}
+
+<div class="tech-line"></div>
+
+<div class="message" style="background: rgba(255, 215, 0, 0.1); padding: 20px; border-left: 4px solid #FFD700; border-radius: 8px;">
+  <strong>💰 Payout Reminder:</strong> You can request your first payout after {{daysUntilPayout}} more days of funded trading. Keep building those profits!
+</div>
+
+<div class="tips-list">
+  <div style="font-size: 20px; color: #A855F7; font-weight: 700; margin-bottom: 20px;">
+    🎯 This Week's Focus
+  </div>
+  <ul>
+    <li>Consistency over big wins—small steady profits compound</li>
+    <li>Track your performance and adjust as needed</li>
+    <li>Stay within your daily and overall drawdown limits</li>
+    <li>Join our funded traders community for tips and support</li>
+  </ul>
+</div>
+
+{{> cta-button}}
+
+<div class="message" style="margin-top: 30px; font-size: 15px; color: rgba(255, 255, 255, 0.7);">
+  Keep trading smart! We'll check in again next week. 🦁
+</div>
+
+{{> footer}}

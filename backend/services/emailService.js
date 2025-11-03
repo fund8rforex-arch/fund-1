@@ -62,6 +62,162 @@ class EmailService {
         console.error(`Error loading template ${name}:`, error.message);
       }
     }
+
+    // Load sequence templates
+    this.loadSequenceTemplates();
+  }
+
+  loadSequenceTemplates() {
+    const sequencesDir = path.join(__dirname, '../templates/email/sequences');
+    
+    // First, register partials
+    this.registerPartials();
+
+    // Define sequence structure
+    const sequences = {
+      welcome: ['day-1', 'day-3', 'day-5', 'day-7', 'day-10'],
+      'during-challenge': ['day-1', 'day-7', 'day-14', 'day-21', 'day-28'],
+      'post-failure': ['immediate', 'day-3', 'day-7', 'day-14'],
+      'post-success': ['immediate', 'weekly', 'monthly'],
+      're-engagement': ['day-30', 'day-60', 'day-90']
+    };
+
+    // Load each sequence template
+    for (const [sequenceName, steps] of Object.entries(sequences)) {
+      const sequenceDir = path.join(sequencesDir, sequenceName);
+      
+      for (const step of steps) {
+        try {
+          const templatePath = path.join(sequenceDir, `${step}.html`);
+          if (fs.existsSync(templatePath)) {
+            const html = fs.readFileSync(templatePath, 'utf-8');
+            const templateKey = `sequences/${sequenceName}/${step}`;
+            this.templates[templateKey] = handlebars.compile(html);
+            console.log(`✅ Loaded sequence template: ${templateKey}`);
+          }
+        } catch (error) {
+          console.error(`Error loading sequence template ${sequenceName}/${step}:`, error.message);
+        }
+      }
+    }
+  }
+
+  registerPartials() {
+    const partialsDir = path.join(__dirname, '../templates/email/sequences/partials');
+    
+    const partials = ['header', 'footer', 'cta-button'];
+    
+    for (const partialName of partials) {
+      try {
+        const partialPath = path.join(partialsDir, `${partialName}.html`);
+        if (fs.existsSync(partialPath)) {
+          const html = fs.readFileSync(partialPath, 'utf-8');
+          handlebars.registerPartial(partialName, html);
+          console.log(`✅ Registered partial: ${partialName}`);
+        }
+      } catch (error) {
+        console.error(`Error registering partial ${partialName}:`, error.message);
+      }
+    }
+  }
+
+  // Get a sequence template by key
+  getSequenceTemplate(sequenceName, step) {
+    const templateKey = `sequences/${sequenceName}/${step}`;
+    return this.templates[templateKey];
+  }
+
+  // Send a sequence email
+  async sendSequenceEmail(to, sequenceName, step, data) {
+    try {
+      const template = this.getSequenceTemplate(sequenceName, step);
+      
+      if (!template) {
+        throw new Error(`Template not found: sequences/${sequenceName}/${step}`);
+      }
+
+      // Merge default data with provided data
+      const templateData = {
+        dashboardUrl: process.env.DASHBOARD_URL || 'https://fund8r.com/dashboard',
+        supportUrl: process.env.SUPPORT_URL || 'https://fund8r.com/support',
+        unsubscribeUrl: data.unsubscribeUrl || 'https://fund8r.com/unsubscribe',
+        ctaUrl: data.ctaUrl || process.env.DASHBOARD_URL || 'https://fund8r.com/dashboard',
+        ctaText: data.ctaText || 'Go to Dashboard',
+        headerTitle: data.headerTitle || 'FUND8R',
+        headerSubtitle: data.headerSubtitle || 'Elite Trading Program',
+        ...data
+      };
+
+      const html = template(templateData);
+      const subject = data.subject || this.getDefaultSubject(sequenceName, step);
+
+      await this.sendEmail(to, subject, html);
+      
+      console.log(`✅ Sent sequence email: ${sequenceName}/${step} to ${to}`);
+    } catch (error) {
+      console.error(`Error sending sequence email ${sequenceName}/${step}:`, error);
+      throw error;
+    }
+  }
+
+  // Get default subject line for sequence emails
+  getDefaultSubject(sequenceName, step) {
+    const subjects = {
+      'welcome': {
+        'day-1': '🚀 Welcome to Fund8r - Your Journey Begins!',
+        'day-3': '🎯 Essential Trading Tips for Your Success',
+        'day-5': '🧠 Master Your Trading Psychology',
+        'day-7': '🎊 One Week In - How Are You Doing?',
+        'day-10': '💪 10 Days Strong - Keep Crushing It!'
+      },
+      'during-challenge': {
+        'day-1': '🚀 Challenge Started - Let\'s Do This!',
+        'day-7': '🎉 Week 1 Complete - Your Progress Report',
+        'day-14': '💫 Halfway There - Keep Pushing!',
+        'day-21': '💪 3 Weeks Strong - Final Stretch!',
+        'day-28': '🌟 4 Weeks In - Time for Review'
+      },
+      'post-failure': {
+        'immediate': '💙 It\'s Okay - Every Champion Has a Comeback Story',
+        'day-3': '👋 Checking In - Learn & Grow Stronger',
+        'day-7': '💪 Your Comeback Story Starts Now',
+        'day-14': '⏰ Final Reminder - Don\'t Miss This Opportunity'
+      },
+      'post-success': {
+        'immediate': '🎉 CONGRATULATIONS! You\'re Now a Funded Trader!',
+        'weekly': '📊 Your Weekly Performance Report',
+        'monthly': '📈 Monthly Report - Celebrating Your Success'
+      },
+      're-engagement': {
+        'day-30': '💙 We Miss You - Come Back and Finish Strong!',
+        'day-60': '🤝 Let\'s Talk - What\'s Holding You Back?',
+        'day-90': '💔 Final Message - Your Last Chance'
+      }
+    };
+
+    return subjects[sequenceName]?.[step] || `Update from Fund8r`;
+  }
+
+  // Render a sequence template for preview (without sending)
+  renderSequenceTemplate(sequenceName, step, data) {
+    const template = this.getSequenceTemplate(sequenceName, step);
+    
+    if (!template) {
+      throw new Error(`Template not found: sequences/${sequenceName}/${step}`);
+    }
+
+    const templateData = {
+      dashboardUrl: process.env.DASHBOARD_URL || 'https://fund8r.com/dashboard',
+      supportUrl: process.env.SUPPORT_URL || 'https://fund8r.com/support',
+      unsubscribeUrl: data.unsubscribeUrl || 'https://fund8r.com/unsubscribe',
+      ctaUrl: data.ctaUrl || process.env.DASHBOARD_URL || 'https://fund8r.com/dashboard',
+      ctaText: data.ctaText || 'Go to Dashboard',
+      headerTitle: data.headerTitle || 'FUND8R',
+      headerSubtitle: data.headerSubtitle || 'Elite Trading Program',
+      ...data
+    };
+
+    return template(templateData);
   }
 
   // Method to reinitialize transporter (useful when env vars are loaded after import)

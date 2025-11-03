@@ -1,0 +1,76 @@
+{{> header}}
+
+<div class="greeting">{{firstName}}, let's talk honestly... 🤝</div>
+
+<div class="message">
+  Two months have passed, and we notice you haven't been active. We want to understand what's holding you back and how we can help.
+</div>
+
+<div class="highlight-box">
+  <div style="font-size: 20px; color: #60A5FA; font-weight: 700; margin-bottom: 15px;">
+    ❓ What's Stopping You?
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    We hear these concerns often, and we want to address them:
+    
+    <div style="margin: 15px 0; padding: 15px; background: rgba(0, 0, 0, 0.2); border-radius: 8px;">
+      <strong>"I don't have time to trade"</strong><br>
+      → Even 30 minutes a day can be enough. Many traders only trade major session opens.
+    </div>
+    
+    <div style="margin: 15px 0; padding: 15px; background: rgba(0, 0, 0, 0.2); border-radius: 8px;">
+      <strong>"I'm afraid of failing the challenge"</strong><br>
+      → Remember: you can retry, and most successful traders failed at least once.
+    </div>
+    
+    <div style="margin: 15px 0; padding: 15px; background: rgba(0, 0, 0, 0.2); border-radius: 8px;">
+      <strong>"I don't know where to start"</strong><br>
+      → Our support team can guide you step-by-step. Just hit reply to this email!
+    </div>
+    
+    <div style="margin: 15px 0; padding: 15px; background: rgba(0, 0, 0, 0.2); border-radius: 8px;">
+      <strong>"Market conditions are tough"</strong><br>
+      → There are always opportunities. Our daily analysis helps you find them.
+    </div>
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Traders Who Passed</div>
+    <div class="stat-value">{{recentPassCount}}+</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">In Last 60 Days</div>
+    <div class="stat-value">60 Days</div>
+  </div>
+</div>
+
+<div class="message" style="margin-top: 20px;">
+  While you've been away, hundreds of traders have passed their challenges and started earning. You could be next!
+</div>
+
+<div class="tech-line"></div>
+
+<div class="highlight-box" style="border-color: rgba(56, 239, 125, 0.4);">
+  <div style="font-size: 20px; color: #38ef7d; font-weight: 700; margin-bottom: 15px;">
+    🎁 Special Welcome Back Offer
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    We want to see you succeed! Use code <strong style="color: #FFD700;">WELCOME{{discountPercent}}</strong> for {{discountPercent}}% off if you want to start fresh with a new challenge.
+    
+    <div style="margin-top: 15px; text-align: center; font-size: 14px; color: rgba(255, 255, 255, 0.7);">
+      Valid for 14 days
+    </div>
+  </div>
+</div>
+
+{{> cta-button}}
+
+<div class="message" style="margin-top: 30px; font-size: 15px; color: rgba(255, 255, 255, 0.7); text-align: center;">
+  Reply to this email if you have questions or concerns. We're here to help! 💪
+</div>
+
+{{> footer}}

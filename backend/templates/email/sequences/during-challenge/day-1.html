@@ -1,0 +1,58 @@
+{{> header}}
+
+<div class="greeting">Challenge Started! {{firstName}} 🚀</div>
+
+<div class="message">
+  Congratulations! You've officially started your <strong>{{challengeType}}</strong> challenge. This is an exciting milestone!
+</div>
+
+<div class="highlight-box">
+  <div style="font-size: 20px; color: #FFD700; font-weight: 700; margin-bottom: 15px;">
+    📊 Your Challenge Details
+  </div>
+  <div class="stat-grid" style="margin-top: 20px;">
+    <div class="stat-card">
+      <div class="stat-label">Account Size</div>
+      <div class="stat-value">${{accountSize}}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Profit Target</div>
+      <div class="stat-value">{{profitTarget}}%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Max Drawdown</div>
+      <div class="stat-value">{{maxDrawdown}}%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Profit Split</div>
+      <div class="stat-value">{{profitSplit}}%</div>
+    </div>
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="tips-list">
+  <div style="font-size: 20px; color: #A855F7; font-weight: 700; margin-bottom: 20px;">
+    🎯 First Week Strategy
+  </div>
+  <ul>
+    <li>Start slow—focus on quality setups, not quantity</li>
+    <li>Never risk more than 1% per trade</li>
+    <li>Keep a trading journal to track your progress</li>
+    <li>Check your stats daily in the dashboard</li>
+    <li>Stay calm and stick to your plan</li>
+  </ul>
+</div>
+
+<div class="message" style="background: rgba(56, 239, 125, 0.1); padding: 20px; border-left: 4px solid #38ef7d; border-radius: 8px;">
+  <strong>✨ Pro Tip:</strong> The most successful traders reach their profit target with fewer than 50 trades. Quality beats quantity every time!
+</div>
+
+{{> cta-button}}
+
+<div class="message" style="margin-top: 30px; font-size: 15px; color: rgba(255, 255, 255, 0.7);">
+  We'll check in with you throughout your challenge. Good luck, and trade smart! 📈
+</div>
+
+{{> footer}}
