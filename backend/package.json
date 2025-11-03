@@ -8,7 +8,10 @@
     "start": "node --env-file=../.env server.js",
     "dev": "nodemon --env-file=../.env server.js",
     "test": "node test-connection.js",
-    "test:email": "node SendTestEmail.js"
+    "test:email": "node SendTestEmail.js",
+    "sequences": "node scripts/run-email-sequences.js",
+    "test:sequences": "node test-email-sequences.js",
+    "demo:sequences": "node demo-email-sequences.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.39.0",

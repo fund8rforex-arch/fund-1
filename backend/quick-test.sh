@@ -15,12 +15,31 @@ echo "╚═══════════════════════�
 echo -e "${NC}"
 echo ""
 
+# Check for special commands
+if [ "$1" == "sequences" ] || [ "$1" == "seq" ]; then
+    echo -e "${BLUE}📧 Running Email Sequence Tests...${NC}"
+    echo ""
+    node test-email-sequences.js
+    exit 0
+fi
+
+if [ "$1" == "demo" ]; then
+    echo -e "${BLUE}🎬 Running Email Sequence Demo...${NC}"
+    echo ""
+    node demo-email-sequences.js
+    exit 0
+fi
+
 # Check if email is provided
 if [ -z "$1" ]; then
     echo -e "${YELLOW}Usage: ./quick-test.sh YOUR_EMAIL@gmail.com${NC}"
     echo ""
     echo "Example:"
     echo "  ./quick-test.sh john.doe@gmail.com"
+    echo ""
+    echo "Or test email sequences:"
+    echo "  ./quick-test.sh sequences    # Test sequence system"
+    echo "  ./quick-test.sh demo         # Run sequence demo"
     echo ""
     exit 1
 fi

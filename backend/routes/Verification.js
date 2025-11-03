@@ -103,16 +103,27 @@ router.post('/verify-code', async (req, res) => {
 
     const result = await verificationService.verifyCode(email, code);
     
-    // If verification successful, send welcome email
+    // If verification successful, enroll in welcome sequence
     if (result.success && !result.alreadyVerified) {
       try {
-        const emailService = (await import('../services/emailService.js')).default;
-        const user = { email };
-        await emailService.sendWelcomeEmail(user);
-        console.log(`Welcome email sent to ${email} after verification`);
+        // Get user_id from auth.users
+        const { data: authUser } = await supabase.auth.admin.getUserByEmail(email);
+        
+        if (authUser && authUser.user) {
+          // Enroll in welcome email sequence
+          const emailSequenceService = (await import('../services/emailSequenceService.js')).default;
+          await emailSequenceService.enrollUser(authUser.user.id, 'welcome', { email });
+          console.log(`User ${email} enrolled in welcome sequence after verification`);
+        } else {
+          // Fallback to single welcome email if we can't get user_id
+          const emailService = (await import('../services/emailService.js')).default;
+          const user = { email };
+          await emailService.sendWelcomeEmail(user);
+          console.log(`Welcome email sent to ${email} after verification (no user_id found)`);
+        }
       } catch (emailError) {
-        console.error('Failed to send welcome email:', emailError);
-        // Don't fail verification if welcome email fails
+        console.error('Failed to enroll in welcome sequence:', emailError);
+        // Don't fail verification if sequence enrollment fails
       }
     }
     
