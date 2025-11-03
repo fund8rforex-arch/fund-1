@@ -1,6 +1,8 @@
 import metaapi from '../config/metaapi.js';
 import { supabase } from '../config/supabase.js';
 import emailService from './emailService.js';
+import secondChanceService from './secondChanceService.js';
+import ruleMonitoringService from './ruleMonitoringService.js';
 
 class MonitoringService {
   constructor() {
@@ -187,6 +189,16 @@ class MonitoringService {
     const violations = [];
     const challenge = account.challenges;
 
+    // Note: For VIP-aware rule checking, use ruleMonitoringService.checkRules()
+    // which applies VIP benefit modifications to limits
+    // Example:
+    // const violations = await ruleMonitoringService.checkRules(
+    //   account.user_id,
+    //   account.id,
+    //   metrics,
+    //   challenge
+    // );
+
     if (metrics.daily_drawdown > challenge.max_daily_loss) {
       violations.push({
         rule: 'daily_drawdown',
@@ -258,6 +270,33 @@ class MonitoringService {
           })
           .eq('id', account.id);
 
+        // Record challenge outcome for second chance evaluation
+        try {
+          const challenge = account.challenges;
+          const metrics = await this.getCurrentMetrics(account.id);
+          
+          await secondChanceService.recordOutcome({
+            userId: account.user_id,
+            challengeId: account.id,
+            challengeTypeId: challenge?.challenge_type_id,
+            outcomeStatus: 'failed',
+            finalBalance: metrics.balance,
+            initialBalance: account.initial_balance,
+            profitPercentage: ((metrics.balance - account.initial_balance) / account.initial_balance) * 100,
+            profitTarget: challenge?.profit_target || 0,
+            maxDailyLossBreach: violation.rule === 'daily_drawdown' ? violation.value - violation.limit : 0,
+            maxDrawdownBreach: violation.rule === 'max_drawdown' ? violation.value - violation.limit : 0,
+            consistencyScore: metrics.consistency_score || 0,
+            tradingDaysCompleted: metrics.trading_days || 0,
+            tradingDaysRequired: challenge?.min_trading_days || 0,
+            failureReason: `${violation.rule} violation: ${violation.value.toFixed(2)}% exceeds limit of ${violation.limit}%`,
+            failedOnLastDay: false
+          });
+        } catch (scError) {
+          console.error('Error recording second chance outcome:', scError);
+          // Don't throw - this shouldn't block the violation handling
+        }
+
         await this.stopMonitoring(account.id);
       }
     }
@@ -272,8 +311,60 @@ class MonitoringService {
       })
       .eq('id', account.id);
 
+    // Record successful challenge outcome
+    try {
+      const challenge = account.challenges;
+      const metrics = await this.getCurrentMetrics(account.id);
+      
+      await secondChanceService.recordOutcome({
+        userId: account.user_id,
+        challengeId: account.id,
+        challengeTypeId: challenge?.challenge_type_id,
+        outcomeStatus: 'passed',
+        finalBalance: metrics.balance,
+        initialBalance: account.initial_balance,
+        profitPercentage: ((metrics.balance - account.initial_balance) / account.initial_balance) * 100,
+        profitTarget: challenge?.profit_target || 0,
+        maxDailyLossBreach: 0,
+        maxDrawdownBreach: 0,
+        consistencyScore: metrics.consistency_score || 0,
+        tradingDaysCompleted: metrics.trading_days || 0,
+        tradingDaysRequired: challenge?.min_trading_days || 0,
+        failureReason: null,
+        failedOnLastDay: false
+      });
+    } catch (scError) {
+      console.error('Error recording second chance outcome:', scError);
+      // Don't throw - this shouldn't block the success handling
+    }
+
     await emailService.sendChallengePassedEmail(account);
     await this.stopMonitoring(account.id);
+  }
+
+  async getCurrentMetrics(mt5AccountId) {
+    try {
+      const { data: latestMetric } = await supabase
+        .from('account_metrics')
+        .select('*')
+        .eq('mt5_account_id', mt5AccountId)
+        .order('timestamp', { ascending: false })
+        .limit(1)
+        .single();
+
+      return latestMetric || {
+        balance: 0,
+        consistency_score: 0,
+        trading_days: 0
+      };
+    } catch (error) {
+      console.error('Error fetching current metrics:', error);
+      return {
+        balance: 0,
+        consistency_score: 0,
+        trading_days: 0
+      };
+    }
   }
 
   async stopAllMonitoring() {
