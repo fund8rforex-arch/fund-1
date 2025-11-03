@@ -24,11 +24,14 @@ import {
   TrendingUp,
   Activity,
   Target,
-  MessageSquare
+  MessageSquare,
+  Zap,
+  Crown
 } from 'lucide-react';
 import GradientText from '../components/ui/GradientText';
 import { supabase } from '../lib/db';
 import { signOut } from '../lib/auth';
+import { apiService } from '../services/apiService';
 import ContractAcceptance from '../components/dashboard/ContractAcceptance';
 import AccountStatusBadge from '../components/dashboard/AccountStatusBadge';
 import NewSettings from '../components/dashboard/NewSettings';
@@ -1584,11 +1587,13 @@ function LeaderboardSection({ user }: { user: any }) {
 
 function BillingSection({ user }: { user: any }) {
   const [transactions, setTransactions] = useState<any[]>([]);
+  const [subscriptions, setSubscriptions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<'all' | 'purchase' | 'payout' | 'refund'>('all');
 
   useEffect(() => {
     fetchTransactions();
+    fetchSubscriptions();
   }, [filter]);
 
   async function fetchTransactions() {
@@ -1609,6 +1614,38 @@ function BillingSection({ user }: { user: any }) {
     }
   }
 
+  async function fetchSubscriptions() {
+    try {
+      if (!user?.id) return;
+      const result = await apiService.getUserSubscriptions(user.id);
+      if (result.success) {
+        setSubscriptions(result.subscriptions || []);
+      }
+    } catch (error) {
+      console.error('Error fetching subscriptions:', error);
+    }
+  }
+
+  async function handleCancelSubscription(subscriptionId: string) {
+    if (!window.confirm('Are you sure you want to cancel this subscription? You will lose access at the end of the current billing period.')) {
+      return;
+    }
+
+    try {
+      if (!user?.id) return;
+      const result = await apiService.cancelSubscription(user.id, subscriptionId);
+      if (result.success) {
+        alert('Subscription cancelled successfully');
+        fetchSubscriptions();
+      } else {
+        alert('Failed to cancel subscription: ' + result.error);
+      }
+    } catch (error: any) {
+      console.error('Error cancelling subscription:', error);
+      alert('Error cancelling subscription: ' + error.message);
+    }
+  }
+
   const totals = transactions.reduce((acc, txn) => {
     if (txn.status === 'completed') {
       acc.spent += parseFloat(txn.amount) || 0;
@@ -1619,9 +1656,88 @@ function BillingSection({ user }: { user: any }) {
   return (
     <div>
       <h1 className="text-4xl font-bold mb-2">
-        <GradientText>Billing & Transactions</GradientText>
+        <GradientText>Billing & Subscriptions</GradientText>
       </h1>
-      <p className="text-white/70 mb-8">View your complete payment history and invoices</p>
+      <p className="text-white/70 mb-8">Manage your subscriptions and view payment history</p>
+
+      {/* Active Subscriptions Section */}
+      {subscriptions.length > 0 && (
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">Active Subscriptions</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {subscriptions.map((sub: any) => {
+              const isVIP = sub.tier === 'VIP';
+              const daysRemaining = Math.ceil((new Date(sub.end_date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+              const retriesRemaining = sub.unlimited_retries ? 'Unlimited' : (sub.max_retries - sub.retries_used);
+              
+              return (
+                <div key={sub.subscription_id} className={`bg-white/5 rounded-xl p-6 border ${isVIP ? 'border-yellow-500/30' : 'border-white/10'}`}>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      {isVIP ? (
+                        <Crown className="text-yellow-400" size={24} />
+                      ) : (
+                        <Zap className="text-neon-green" size={24} />
+                      )}
+                      <div>
+                        <h3 className="text-xl font-bold">{sub.plan_name}</h3>
+                        <p className="text-sm text-white/60">{sub.tier} Tier</p>
+                      </div>
+                    </div>
+                    <span className={`px-3 py-1 rounded-lg text-xs font-semibold ${
+                      sub.status === 'active' ? 'bg-neon-green/20 text-neon-green' :
+                      sub.status === 'cancelled' ? 'bg-yellow-500/20 text-yellow-400' :
+                      'bg-red-500/20 text-red-400'
+                    }`}>
+                      {sub.status.toUpperCase()}
+                    </span>
+                  </div>
+
+                  <div className="space-y-3 mb-4">
+                    <div className="flex justify-between items-center py-2 border-b border-white/10">
+                      <span className="text-white/60">Retries Available</span>
+                      <span className="font-semibold text-neon-green">{retriesRemaining}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b border-white/10">
+                      <span className="text-white/60">Retries Used</span>
+                      <span className="font-semibold">{sub.retries_used}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b border-white/10">
+                      <span className="text-white/60">Days Remaining</span>
+                      <span className="font-semibold">{daysRemaining} days</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b border-white/10">
+                      <span className="text-white/60">Expires</span>
+                      <span className="font-semibold">{new Date(sub.end_date).toLocaleDateString()}</span>
+                    </div>
+                  </div>
+
+                  <div className="mb-4">
+                    <p className="text-sm text-white/60 mb-2">Included Benefits:</p>
+                    <div className="space-y-1">
+                      {sub.included_benefits?.slice(0, 3).map((benefit: string, idx: number) => (
+                        <div key={idx} className="flex items-center gap-2 text-xs">
+                          <Check className="text-neon-green flex-shrink-0" size={14} />
+                          <span>{benefit}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {sub.status === 'active' && (
+                    <button
+                      onClick={() => handleCancelSubscription(sub.subscription_id)}
+                      className="w-full py-2 bg-red-500/20 hover:bg-red-500/30 text-red-400 rounded-lg font-semibold transition-colors"
+                    >
+                      Cancel Subscription
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <div className="grid md:grid-cols-3 gap-6 mb-8">
         <div className="bg-gradient-to-br from-red-500/20 to-orange-500/20 rounded-xl p-6 border border-white/10">

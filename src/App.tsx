@@ -16,6 +16,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import AdminChallenges from './pages/AdminChallenges';
 import AdminSupport from './pages/AdminSupport';
 import CryptoPayment from './pages/CryptoPayment';
+import SubscriptionCheckout from './pages/SubscriptionCheckout';
 import ChallengeTypes from './pages/ChallengeTypes';
 import Leaderboard from './pages/Leaderboard';
 import Notifications from './pages/Notifications';
@@ -48,6 +49,7 @@ function App() {
         <Route path="/admin/challenges" element={<AdminChallenges />} />
         <Route path="/admin/support" element={<AdminSupport />} />
         <Route path="/payment" element={<CryptoPayment />} />
+        <Route path="/subscription-checkout" element={<SubscriptionCheckout />} />
         <Route path="/leaderboard" element={<Leaderboard />} />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/certificate/:accountId" element={<Certificate />} />

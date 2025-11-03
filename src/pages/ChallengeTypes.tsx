@@ -337,6 +337,30 @@ export default function ChallengeTypes() {
 
       <div className="pt-40 pb-20 px-4">
         <div className="max-w-7xl mx-auto">
+          {/* Subscription Banner */}
+          <div className="mb-12 glass-card p-6 bg-gradient-to-r from-neon-green/10 to-electric-blue/10 border-2 border-neon-green/30">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-neon-green to-electric-blue flex items-center justify-center">
+                  <Trophy size={24} />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold mb-1">Looking for Unlimited Retries?</h3>
+                  <p className="text-sm text-gray-400">
+                    Try our subscription plans with unlimited retries and VIP benefits!
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => navigate('/pricing')}
+                className="btn-gradient px-6 py-3 whitespace-nowrap flex items-center gap-2"
+              >
+                View Subscriptions
+                <ArrowRight size={20} />
+              </button>
+            </div>
+          </div>
+
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
               Choose Your <GradientText>Challenge Type</GradientText>
