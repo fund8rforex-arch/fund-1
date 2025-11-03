@@ -1,0 +1,79 @@
+{{> header}}
+
+<div class="greeting">4 Weeks In! {{firstName}} 🌟</div>
+
+<div class="message">
+  A full month into your trading challenge—what an achievement! Whether you've passed or are still working toward your target, we wanted to send you some encouragement and guidance.
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total P&L</div>
+    <div class="stat-value" style="color: {{#if isProfitable}}#38ef7d{{else}}#ff6b6b{{/if}}">{{currentPnL}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Target Progress</div>
+    <div class="stat-value">{{progressPercent}}%</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Trades</div>
+    <div class="stat-value">{{tradeCount}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Win Rate</div>
+    <div class="stat-value">{{winRate}}%</div>
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+{{#if hasPassed}}
+<div class="highlight-box" style="border-color: rgba(56, 239, 125, 0.4);">
+  <div style="font-size: 24px; color: #38ef7d; font-weight: 700; margin-bottom: 15px;">
+    🎉 CONGRATULATIONS! YOU PASSED!
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 17px; line-height: 1.8;">
+    You've officially completed your challenge and earned your funded account! This is a huge achievement. Check your dashboard for next steps on accessing your funded account and starting to earn real profits.
+  </div>
+  <div style="margin-top: 20px; padding: 15px; background: rgba(56, 239, 125, 0.1); border-radius: 8px;">
+    <strong>What's Next:</strong>
+    <ul style="margin-top: 10px; padding-left: 20px;">
+      <li>Review your funding agreement in the dashboard</li>
+      <li>Receive your funded account credentials within 24-48 hours</li>
+      <li>Start trading with real capital and keep {{profitSplit}}% of profits!</li>
+    </ul>
+  </div>
+</div>
+{{else}}
+<div class="highlight-box">
+  <div style="font-size: 20px; color: #60A5FA; font-weight: 700; margin-bottom: 15px;">
+    💪 Keep Going—You've Got This!
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    You've put in a month of hard work. That dedication doesn't go unnoticed. Remember, challenges have no time limit—you can keep trading until you reach your target.
+    <div style="margin-top: 15px; padding: 15px; background: rgba(96, 165, 250, 0.1); border-radius: 8px;">
+      <strong>Consider These Options:</strong>
+      <ul style="margin-top: 10px; padding-left: 20px;">
+        <li>Continue your current challenge—you're closer than you think!</li>
+        <li>Take a short break to refresh and reset</li>
+        <li>Review your strategy and make adjustments</li>
+        <li>Reach out to support for personalized coaching</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{{/if}}
+
+<div class="tech-line"></div>
+
+<div class="message" style="background: rgba(255, 215, 0, 0.1); padding: 20px; border-left: 4px solid #FFD700; border-radius: 8px;">
+  <strong>🦁 Final Thoughts:</strong> Trading success isn't about speed—it's about consistency, discipline, and continuous improvement. Every day you trade is a day you're building skills that will serve you for life. We're proud to have you in our community!
+</div>
+
+{{> cta-button}}
+
+<div class="message" style="margin-top: 30px; font-size: 15px; color: rgba(255, 255, 255, 0.7);">
+  Need support or have questions? We're here for you 24/7. Just reply to this email!
+</div>
+
+{{> footer}}

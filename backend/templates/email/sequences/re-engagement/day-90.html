@@ -1,0 +1,91 @@
+{{> header}}
+
+<div class="greeting">{{firstName}}, this is our final message... 💔</div>
+
+<div class="message">
+  Three months have passed since you were last active with Fund8r. This will be our last email reaching out to you.
+</div>
+
+<div class="message">
+  We don't want to be pushy, but we also don't want you to look back years from now and wonder "what if?" Trading isn't for everyone, and that's okay. But if you still have that dream of becoming a funded trader, <strong>now is the time to act.</strong>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="highlight-box" style="border-color: rgba(255, 107, 107, 0.4);">
+  <div style="font-size: 20px; color: #ff6b6b; font-weight: 700; margin-bottom: 15px;">
+    ⏰ Last Chance
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    {{#if hasActiveChallenge}}
+    Your challenge account will expire soon. If you don't use it, you'll lose your investment and your opportunity.
+    {{else}}
+    This is your final opportunity to get back in the game with our exclusive discount.
+    {{/if}}
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="message" style="background: rgba(255, 215, 0, 0.1); padding: 25px; border-left: 4px solid #FFD700; border-radius: 8px;">
+  <div style="font-size: 18px; color: #FFD700; font-weight: 700; margin-bottom: 15px;">
+    💭 A Question to Ask Yourself:
+  </div>
+  <div style="font-size: 16px; line-height: 1.8;">
+    Five years from now, which will you regret more:<br><br>
+    
+    <strong>A)</strong> Trying to become a funded trader and failing?<br>
+    <strong>B)</strong> Never trying at all?
+    <br><br>
+    Most people choose safety over growth and end up regretting it. Don't be most people.
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="tips-list">
+  <div style="font-size: 20px; color: #A855F7; font-weight: 700; margin-bottom: 20px;">
+    🎯 What You're Leaving Behind
+  </div>
+  <ul>
+    <li>Opportunity to trade with up to $200K in capital</li>
+    <li>Keep 80-90% of all profits you generate</li>
+    <li>Work from anywhere in the world</li>
+    <li>Build a skill that can change your financial future</li>
+    <li>Join a community of successful traders</li>
+  </ul>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="highlight-box" style="border-color: rgba(255, 215, 0, 0.4); background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(168, 85, 247, 0.15));">
+  <div style="font-size: 24px; color: #FFD700; font-weight: 700; margin-bottom: 20px; text-align: center;">
+    🔥 FINAL OFFER: {{discountPercent}}% OFF
+  </div>
+  <div style="text-align: center; font-size: 18px; color: rgba(255, 255, 255, 0.9); margin: 15px 0;">
+    Use code: <strong style="color: #FFD700; font-size: 24px;">FINALCALL{{discountPercent}}</strong>
+  </div>
+  <div style="text-align: center; font-size: 16px; color: #ff6b6b; font-weight: 700; margin-top: 15px;">
+    ⏰ This code expires in 7 days<br>
+    After that, we won't reach out again
+  </div>
+</div>
+
+{{> cta-button}}
+
+<div class="tech-line"></div>
+
+<div class="message" style="text-align: center; font-size: 18px; font-weight: 600; margin: 30px 0;">
+  This is it. Your last chance to make it happen.
+</div>
+
+<div class="message" style="text-align: center; font-size: 16px; color: rgba(255, 255, 255, 0.8); margin-bottom: 20px;">
+  Will you take it, or let it pass by?
+</div>
+
+<div class="message" style="text-align: center; font-size: 14px; color: rgba(255, 255, 255, 0.6);">
+  If we don't hear from you, we wish you all the best in your future endeavors.<br>
+  The door is always open if you change your mind. 🦁
+</div>
+
+{{> footer}}

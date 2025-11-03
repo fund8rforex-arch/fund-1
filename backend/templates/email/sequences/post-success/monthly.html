@@ -1,0 +1,101 @@
+{{> header}}
+
+<div class="greeting">Monthly Report: {{firstName}} 📈</div>
+
+<div class="message">
+  One month as a funded trader—congratulations on reaching this milestone! Let's review your performance and celebrate your success.
+</div>
+
+<div class="highlight-box" style="border-color: rgba(255, 215, 0, 0.4);">
+  <div style="font-size: 22px; color: #FFD700; font-weight: 700; margin-bottom: 20px; text-align: center;">
+    📊 Your Month in Numbers
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total P&L</div>
+      <div class="stat-value" style="color: {{#if isProfitable}}#38ef7d{{else}}#ff6b6b{{/if}}">{{monthlyPnL}}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Your Earnings</div>
+      <div class="stat-value" style="color: #FFD700;">${{yourEarnings}}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Trades</div>
+      <div class="stat-value">{{totalTrades}}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Win Rate</div>
+      <div class="stat-value">{{winRate}}%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Best Day</div>
+      <div class="stat-value">{{bestDay}}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Avg Daily P&L</div>
+      <div class="stat-value">{{avgDailyPnL}}</div>
+    </div>
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+{{#if isProfitable}}
+<div class="highlight-box" style="border-color: rgba(56, 239, 125, 0.4);">
+  <div style="font-size: 20px; color: #38ef7d; font-weight: 700; margin-bottom: 15px;">
+    🏆 Congratulations on a Profitable Month!
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    You've earned <strong style="color: #FFD700;">${{yourEarnings}}</strong> this month! This is what funded trading is all about. Keep up the excellent work!
+    
+    {{#if canRequestPayout}}
+    <div style="margin-top: 20px; padding: 15px; background: rgba(56, 239, 125, 0.1); border-radius: 8px;">
+      <strong>💰 Payout Available:</strong> You can now request your payout! Go to your dashboard to submit a withdrawal request.
+    </div>
+    {{/if}}
+  </div>
+</div>
+{{else}}
+<div class="highlight-box" style="border-color: rgba(96, 165, 250, 0.4);">
+  <div style="font-size: 20px; color: #60A5FA; font-weight: 700; margin-bottom: 15px;">
+    💪 Challenging Month?
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    Not every month will be profitable—that's part of trading. The key is to:
+    <ul style="margin-top: 15px; padding-left: 20px;">
+      <li>Identify what went wrong and adjust</li>
+      <li>Make sure you're following your risk rules</li>
+      <li>Stay within drawdown limits</li>
+      <li>Consider reducing position sizes temporarily</li>
+      <li>Remember: you passed the challenge, you have the skills</li>
+    </ul>
+  </div>
+</div>
+{{/if}}
+
+<div class="tech-line"></div>
+
+<div class="tips-list">
+  <div style="font-size: 20px; color: #A855F7; font-weight: 700; margin-bottom: 20px;">
+    🎯 Goals for Next Month
+  </div>
+  <ul>
+    <li>{{#if isProfitable}}Aim to increase profits by 10-20%{{else}}Focus on returning to profitability{{/if}}</li>
+    <li>Improve win rate by refining entry criteria</li>
+    <li>Maintain strict risk management discipline</li>
+    <li>Journal every trade to track patterns</li>
+    <li>Engage with the funded trader community</li>
+  </ul>
+</div>
+
+<div class="message" style="background: rgba(255, 215, 0, 0.1); padding: 20px; border-left: 4px solid #FFD700; border-radius: 8px;">
+  <strong>🚀 Scale Up Opportunity:</strong> Performing well? Consider purchasing an additional challenge to increase your earning potential. Many funded traders manage multiple accounts!
+</div>
+
+{{> cta-button}}
+
+<div class="message" style="margin-top: 30px; text-align: center; font-size: 16px;">
+  Here's to an even better month ahead! Keep trading like a lion. 🦁
+</div>
+
+{{> footer}}

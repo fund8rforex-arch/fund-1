@@ -1,0 +1,65 @@
+{{> header}}
+
+<div class="greeting">{{firstName}}, we understand... 💙</div>
+
+<div class="message">
+  We know it's disappointing when a challenge doesn't go as planned. But here's the truth: <strong>every successful trader has failed a challenge at some point.</strong> This is just part of the journey.
+</div>
+
+<div class="highlight-box">
+  <div style="font-size: 20px; color: #60A5FA; font-weight: 700; margin-bottom: 15px;">
+    📊 What Happened
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    <div style="margin: 10px 0;">
+      <strong>Breach Reason:</strong> {{breachReason}}
+    </div>
+    <div style="margin: 10px 0;">
+      <strong>Final P&L:</strong> {{finalPnL}}
+    </div>
+    <div style="margin: 10px 0;">
+      <strong>Total Trades:</strong> {{tradeCount}}
+    </div>
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="message" style="background: rgba(124, 58, 237, 0.1); padding: 20px; border-left: 4px solid #7C3AED; border-radius: 8px;">
+  <strong>💡 The Path Forward:</strong> Take 24-48 hours to step back and reflect. Don't make any rushed decisions. This setback is temporary, and it's an opportunity to come back stronger and smarter.
+</div>
+
+<div class="tips-list">
+  <div style="font-size: 20px; color: #A855F7; font-weight: 700; margin-bottom: 20px;">
+    🎯 What To Do Next
+  </div>
+  <ul>
+    <li>Review your trades—identify what went wrong</li>
+    <li>Take a break to clear your mind and reset</li>
+    <li>Adjust your strategy based on lessons learned</li>
+    <li>Remember: this is not a failure, it's a learning experience</li>
+    <li>When ready, come back stronger with a fresh challenge</li>
+  </ul>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="highlight-box" style="border-color: rgba(56, 239, 125, 0.4);">
+  <div style="font-size: 20px; color: #38ef7d; font-weight: 700; margin-bottom: 15px;">
+    🎁 Special Comeback Offer
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    We believe in you and want to see you succeed. Use code <strong style="color: #FFD700;">COMEBACK{{discountPercent}}</strong> for {{discountPercent}}% off your next challenge purchase.
+  </div>
+  <div style="margin-top: 15px; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; text-align: center;">
+    <div style="font-size: 14px; color: rgba(255, 255, 255, 0.7);">Code expires in 7 days</div>
+  </div>
+</div>
+
+{{> cta-button}}
+
+<div class="message" style="margin-top: 30px; text-align: center; font-size: 16px;">
+  Remember: every champion has a comeback story. This could be yours. 🦁
+</div>
+
+{{> footer}}

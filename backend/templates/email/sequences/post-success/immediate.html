@@ -1,0 +1,84 @@
+{{> header}}
+
+<div class="greeting">🎉 CONGRATULATIONS {{firstName}}! 🎉</div>
+
+<div class="message" style="font-size: 20px; text-align: center; color: #FFD700; font-weight: 700; margin: 30px 0;">
+  YOU DID IT! YOU'RE NOW A FUNDED TRADER! 🏆
+</div>
+
+<div class="highlight-box" style="border-color: rgba(56, 239, 125, 0.4); background: linear-gradient(135deg, rgba(56, 239, 125, 0.1), rgba(255, 215, 0, 0.1));">
+  <div style="text-align: center;">
+    <div style="font-size: 80px; margin-bottom: 20px;">🦁</div>
+    <div style="font-size: 20px; color: #38ef7d; font-weight: 700; margin-bottom: 15px;">
+      Challenge Passed Successfully!
+    </div>
+    <div style="color: rgba(255, 255, 255, 0.9); font-size: 17px; line-height: 1.8;">
+      You've proven your skills and earned your place among elite funded traders. This is just the beginning of your success story!
+    </div>
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Funded Amount</div>
+    <div class="stat-value">${{fundedAmount}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Profit Split</div>
+    <div class="stat-value">{{profitSplit}}%</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Challenge Time</div>
+    <div class="stat-value">{{daysToPass}} Days</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Win Rate</div>
+    <div class="stat-value">{{winRate}}%</div>
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="tips-list">
+  <div style="font-size: 20px; color: #A855F7; font-weight: 700; margin-bottom: 20px;">
+    🎯 What Happens Next
+  </div>
+  <ul>
+    <li>Check your dashboard for your funding agreement</li>
+    <li>You'll receive funded account credentials within 24-48 hours</li>
+    <li>Review the funded account rules (similar to challenge)</li>
+    <li>Start trading and earning real profits!</li>
+    <li>First payout available after 14 days of trading</li>
+  </ul>
+</div>
+
+<div class="message" style="background: rgba(255, 215, 0, 0.1); padding: 20px; border-left: 4px solid #FFD700; border-radius: 8px;">
+  <strong>💰 Your Earnings Potential:</strong> With a {{profitSplit}}% profit split, if you make $10,000 in profits, you keep ${{keepAmount}}! The sky's the limit.
+</div>
+
+<div class="tech-line"></div>
+
+<div class="highlight-box">
+  <div style="font-size: 20px; color: #60A5FA; font-weight: 700; margin-bottom: 15px;">
+    📈 Tips for Funded Trading Success
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 15px; line-height: 1.8;">
+    <ul style="padding-left: 20px;">
+      <li>Keep doing what got you here—don't change your strategy</li>
+      <li>Maintain the same risk management discipline</li>
+      <li>Start conservatively and build momentum</li>
+      <li>Stay within drawdown limits to keep your account</li>
+      <li>Treat it like it's your own money (because profits are!)</li>
+    </ul>
+  </div>
+</div>
+
+{{> cta-button}}
+
+<div class="message" style="margin-top: 30px; text-align: center; font-size: 16px;">
+  We're incredibly proud of you! Welcome to the funded trader family. 🦁💚
+</div>
+
+{{> footer}}

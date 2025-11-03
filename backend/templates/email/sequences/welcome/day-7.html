@@ -1,0 +1,77 @@
+{{> header}}
+
+<div class="greeting">One week in, {{firstName}}! 🎊</div>
+
+<div class="message">
+  Congratulations on completing your first week with Fund8r! We wanted to check in and see how you're progressing.
+</div>
+
+{{#if hasStartedTrading}}
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Trades Taken</div>
+    <div class="stat-value">{{tradeCount}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Current P&L</div>
+    <div class="stat-value" style="color: {{#if isProfitable}}#38ef7d{{else}}#ff6b6b{{/if}}">{{currentPnL}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Win Rate</div>
+    <div class="stat-value">{{winRate}}%</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Days Active</div>
+    <div class="stat-value">{{daysActive}}</div>
+  </div>
+</div>
+
+<div class="message">
+  {{#if isOnTrack}}
+  <div style="background: rgba(56, 239, 125, 0.1); padding: 20px; border-left: 4px solid #38ef7d; border-radius: 8px;">
+    <strong>🎉 Excellent Progress!</strong> You're on track to meet your profit target. Keep up the great work!
+  </div>
+  {{else}}
+  <div style="background: rgba(96, 165, 250, 0.1); padding: 20px; border-left: 4px solid #60A5FA; border-radius: 8px;">
+    <strong>💪 Keep Going!</strong> Every successful trader faces challenges. Stay focused on your strategy and trust your process.
+  </div>
+  {{/if}}
+</div>
+{{else}}
+<div class="highlight-box">
+  <div style="font-size: 20px; color: #FFD700; font-weight: 700; margin-bottom: 15px;">
+    ⚡ Ready to Start Trading?
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    We noticed you haven't placed any trades yet. That's okay! Many successful traders take time to prepare. Here's what to do:
+  </div>
+</div>
+
+<div class="tips-list">
+  <ul>
+    <li>Review the markets and identify your preferred pairs</li>
+    <li>Set up your MT5 charts and indicators</li>
+    <li>Create a simple trading plan (entry, exit, risk)</li>
+    <li>Start with smaller position sizes to build confidence</li>
+  </ul>
+</div>
+{{/if}}
+
+<div class="tech-line"></div>
+
+<div class="highlight-box">
+  <div style="font-size: 20px; color: #A855F7; font-weight: 700; margin-bottom: 15px;">
+    📚 Week 2 Focus: Consistency
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 15px; line-height: 1.8;">
+    This week, focus on building consistent trading habits. Trade the same setups, manage risk the same way, and keep your emotions in check. Consistency is the foundation of profitable trading.
+  </div>
+</div>
+
+{{> cta-button}}
+
+<div class="message" style="margin-top: 30px; font-size: 15px; color: rgba(255, 255, 255, 0.7);">
+  Have questions or need advice? Our team is here to help. Just hit reply!
+</div>
+
+{{> footer}}

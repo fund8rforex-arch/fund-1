@@ -1,0 +1,75 @@
+{{> header}}
+
+<div class="greeting">Halfway There! {{firstName}} 💫</div>
+
+<div class="message">
+  Two weeks into your challenge! You've shown real commitment, and we wanted to give you a progress update and some tips for the home stretch.
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Current P&L</div>
+    <div class="stat-value" style="color: {{#if isProfitable}}#38ef7d{{else}}#ff6b6b{{/if}}">{{currentPnL}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">To Target</div>
+    <div class="stat-value">{{remainingToTarget}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Trades</div>
+    <div class="stat-value">{{tradeCount}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Best Day</div>
+    <div class="stat-value">{{bestDay}}</div>
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="highlight-box">
+  <div style="font-size: 20px; color: #FFD700; font-weight: 700; margin-bottom: 15px;">
+    🔍 Your Performance Analysis
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    <div style="margin: 10px 0;">
+      <strong>Consistency Score:</strong> {{consistencyScore}}/10
+    </div>
+    <div style="margin: 10px 0;">
+      <strong>Risk Management:</strong> {{riskManagementScore}}/10
+    </div>
+    <div style="margin: 10px 0;">
+      <strong>Win Rate:</strong> {{winRate}}%
+    </div>
+    <div style="margin: 10px 0;">
+      <strong>Average Win/Loss Ratio:</strong> {{avgWinLossRatio}}
+    </div>
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+<div class="message" style="background: rgba(255, 215, 0, 0.1); padding: 20px; border-left: 4px solid #FFD700; border-radius: 8px;">
+  <strong>💡 Mid-Challenge Advice:</strong> Many traders lose focus around week 2-3. Don't fall into that trap! Maintain your discipline, stick to your plan, and remember why you started. The finish line is in sight!
+</div>
+
+<div class="tips-list">
+  <div style="font-size: 20px; color: #A855F7; font-weight: 700; margin-bottom: 20px;">
+    🎯 Final Push Strategy
+  </div>
+  <ul>
+    <li>Double-check your risk per trade—are you staying within limits?</li>
+    <li>Focus on your proven setups—don't experiment now</li>
+    <li>Take breaks when needed—fatigue leads to mistakes</li>
+    <li>Celebrate small wins to stay motivated</li>
+    <li>Visualize reaching your profit target</li>
+  </ul>
+</div>
+
+{{> cta-button}}
+
+<div class="message" style="margin-top: 30px; font-size: 15px; color: rgba(255, 255, 255, 0.7);">
+  You've got this! Keep pushing forward. 🚀
+</div>
+
+{{> footer}}

@@ -1,0 +1,86 @@
+{{> header}}
+
+<div class="greeting">3 Weeks Strong! {{firstName}} 💪</div>
+
+<div class="message">
+  Three weeks into your challenge—you're in the final stretch now! Let's see how close you are to becoming a funded trader.
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Progress</div>
+    <div class="stat-value">{{progressPercent}}%</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Remaining</div>
+    <div class="stat-value">{{remainingToTarget}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Win Rate</div>
+    <div class="stat-value">{{winRate}}%</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Days Active</div>
+    <div class="stat-value">{{daysActive}}</div>
+  </div>
+</div>
+
+<div class="tech-line"></div>
+
+{{#if isCloseToTarget}}
+<div class="highlight-box" style="border-color: rgba(56, 239, 125, 0.4);">
+  <div style="font-size: 20px; color: #38ef7d; font-weight: 700; margin-bottom: 15px;">
+    🏆 You're Almost There!
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    Incredible work! You're so close to hitting your profit target. Here's how to finish strong:
+    <ul style="margin-top: 15px; padding-left: 20px;">
+      <li>Don't change your strategy now—stick with what's working</li>
+      <li>Avoid overtrading to "speed up" the process</li>
+      <li>Protect your gains with tight risk management</li>
+      <li>Stay patient—a few good trades and you're funded!</li>
+    </ul>
+  </div>
+</div>
+{{else}}
+<div class="highlight-box">
+  <div style="font-size: 20px; color: #FFD700; font-weight: 700; margin-bottom: 15px;">
+    ⚡ Time to Elevate Your Game
+  </div>
+  <div style="color: rgba(255, 255, 255, 0.9); font-size: 16px; line-height: 1.8;">
+    You've got momentum—now let's capitalize on it. Here's what to focus on:
+    <ul style="margin-top: 15px; padding-left: 20px;">
+      <li>Review your best winning trades—can you find more like them?</li>
+      <li>Eliminate your worst setups—cut what's not working</li>
+      <li>Increase your trading frequency (while maintaining quality)</li>
+      <li>Stay disciplined with risk management</li>
+    </ul>
+  </div>
+</div>
+{{/if}}
+
+<div class="tech-line"></div>
+
+<div class="message" style="background: rgba(124, 58, 237, 0.1); padding: 20px; border-left: 4px solid #7C3AED; border-radius: 8px;">
+  <strong>🎯 Did You Know?</strong> 60% of traders who reach week 3 go on to pass their challenge. You're part of an elite group already. Keep going!
+</div>
+
+<div class="tips-list">
+  <div style="font-size: 20px; color: #A855F7; font-weight: 700; margin-bottom: 20px;">
+    🔥 Week 4 Mindset
+  </div>
+  <ul>
+    <li>Visualize success—see yourself receiving that funded account</li>
+    <li>Stay connected with the community for motivation</li>
+    <li>Remember your "why"—what will funding mean for you?</li>
+    <li>Trust your process—you've come too far to quit now</li>
+  </ul>
+</div>
+
+{{> cta-button}}
+
+<div class="message" style="margin-top: 30px; font-size: 15px; color: rgba(255, 255, 255, 0.7);">
+  One more week—let's make it count! 🦁
+</div>
+
+{{> footer}}
