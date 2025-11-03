@@ -15,6 +15,10 @@ import AdminMT5 from './pages/AdminMT5';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminChallenges from './pages/AdminChallenges';
 import AdminSupport from './pages/AdminSupport';
+import AdminMiniChallenges from './pages/AdminMiniChallenges';
+import AdminOffers from './pages/AdminOffers';
+import AdminSubscriptions from './pages/AdminSubscriptions';
+import AdminExitIntent from './pages/AdminExitIntent';
 import CryptoPayment from './pages/CryptoPayment';
 import ChallengeTypes from './pages/ChallengeTypes';
 import Leaderboard from './pages/Leaderboard';
@@ -47,6 +51,10 @@ function App() {
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/challenges" element={<AdminChallenges />} />
         <Route path="/admin/support" element={<AdminSupport />} />
+        <Route path="/admin/mini-challenges" element={<AdminMiniChallenges />} />
+        <Route path="/admin/offers" element={<AdminOffers />} />
+        <Route path="/admin/subscriptions" element={<AdminSubscriptions />} />
+        <Route path="/admin/exit-intent" element={<AdminExitIntent />} />
         <Route path="/payment" element={<CryptoPayment />} />
         <Route path="/leaderboard" element={<Leaderboard />} />
         <Route path="/notifications" element={<Notifications />} />

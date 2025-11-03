@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import AdminAuth from '../components/AdminAuth';
 import GradientText from '../components/ui/GradientText';
-import { Users, MessageSquare, Settings, BarChart } from 'lucide-react';
+import { Users, MessageSquare, Settings, BarChart, Trophy, Gift, Crown, MousePointer } from 'lucide-react';
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -98,6 +98,73 @@ export default function AdminDashboard() {
                   <div>
                     <h3 className="text-lg font-bold">Total Users</h3>
                     <p className="text-2xl font-bold text-white">{users.length}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold mb-4">
+                <GradientText>New Features</GradientText>
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                  onClick={() => navigate('/admin/mini-challenges')}
+                  className="glass-card p-6 cursor-pointer hover:border-orange-500 transition-all"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                      <Trophy className="w-6 h-6 text-orange-500" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold">Mini Challenges</h3>
+                      <p className="text-sm text-gray-400">Quick evaluations</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  onClick={() => navigate('/admin/offers')}
+                  className="glass-card p-6 cursor-pointer hover:border-neon-green transition-all"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-neon-green/20 rounded-lg flex items-center justify-center">
+                      <Gift className="w-6 h-6 text-neon-green" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold">Second Chance</h3>
+                      <p className="text-sm text-gray-400">Recovery offers</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  onClick={() => navigate('/admin/subscriptions')}
+                  className="glass-card p-6 cursor-pointer hover:border-cyber-purple transition-all"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-cyber-purple/20 rounded-lg flex items-center justify-center">
+                      <Crown className="w-6 h-6 text-cyber-purple" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold">Subscriptions</h3>
+                      <p className="text-sm text-gray-400">VIP memberships</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  onClick={() => navigate('/admin/exit-intent')}
+                  className="glass-card p-6 cursor-pointer hover:border-electric-blue transition-all"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-electric-blue/20 rounded-lg flex items-center justify-center">
+                      <MousePointer className="w-6 h-6 text-electric-blue" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold">Exit Intent</h3>
+                      <p className="text-sm text-gray-400">Analytics & metrics</p>
+                    </div>
                   </div>
                 </div>
               </div>
