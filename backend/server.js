@@ -27,6 +27,7 @@ import analyticsRoutes from './routes/analytics.js';
 import verificationRoutes from './routes/Verification.js';
 import emailRoutes from './routes/email.js';
 import usersRoutes from './routes/users.js';
+import subscriptionsRoutes from './routes/subscriptions.js';
 
 
 // Import monitoring service with error handling
@@ -43,6 +44,16 @@ try {
     startMonitoring: async () => {},
     stopAllMonitoring: async () => {}
   };
+}
+
+// Import subscription service
+let subscriptionService = null;
+try {
+  const module = await import('./services/subscriptionService.js');
+  subscriptionService = module.default;
+  console.log('✅ Subscription service loaded');
+} catch (error) {
+  console.warn('⚠️  Subscription service failed to load:', error.message);
 }
 
 const app = express();
@@ -111,6 +122,7 @@ app.use('/api/analytics', analyticsRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/verification', verificationRoutes);
 app.use('/api/users', usersRoutes);
+app.use('/api/subscriptions', subscriptionsRoutes);
 
 app.get('/health', (req, res) => {
   res.json({
@@ -247,6 +259,12 @@ const startServer = async () => {
 
   try {
     await tryPort(PORT);
+    
+    if (subscriptionService) {
+      subscriptionService.startExpiryCheck(60);
+      subscriptionService.startUpcomingExpiryCheck(24);
+      console.log('✅ Subscription expiry checks started');
+    }
   } catch (error) {
     if (error.code === 'EADDRINUSE') {
       console.warn(`⚠️  Port ${PORT} is already in use`);
@@ -291,6 +309,9 @@ process.on('SIGTERM', async () => {
   if (monitoringService?.stopAllMonitoring) {
     await monitoringService.stopAllMonitoring();
   }
+  if (subscriptionService?.stopExpiryCheck) {
+    subscriptionService.stopExpiryCheck();
+  }
   process.exit(0);
 });
 
@@ -298,6 +319,9 @@ process.on('SIGINT', async () => {
   console.log('SIGINT signal received: closing HTTP server');
   if (monitoringService?.stopAllMonitoring) {
     await monitoringService.stopAllMonitoring();
+  }
+  if (subscriptionService?.stopExpiryCheck) {
+    subscriptionService.stopExpiryCheck();
   }
   process.exit(0);
 });

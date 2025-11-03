@@ -1,5 +1,6 @@
 import express from 'express';
 import { supabase } from '../config/supabase.js';
+import subscriptionService from '../services/subscriptionService.js';
 
 const router = express.Router();
 
@@ -103,7 +104,7 @@ router.get('/:code/rules', async (req, res) => {
 
 router.post('/purchase', async (req, res) => {
   try {
-    const { user_id, challenge_code, account_size, discount_code } = req.body;
+    const { user_id, challenge_code, account_size, discount_code, is_retry = false } = req.body;
 
     if (!user_id || !challenge_code || !account_size) {
       return res.status(400).json({
@@ -134,27 +135,109 @@ router.post('/purchase', async (req, res) => {
     }
 
     let amount = pricing.discount_price;
+    let enrollmentId = null;
+    let benefitApplied = false;
+    let retryAttempt = 0;
 
     if (challenge_code === 'PAYG_2STEP') {
       amount = pricing.phase_1_price / 2;
     }
 
+    const activeSubscription = await subscriptionService.checkActiveSubscription(
+      user_id,
+      challenge_code,
+      account_size
+    );
+
+    if (activeSubscription) {
+      const benefits = activeSubscription.benefits || {};
+      
+      if (benefits.fee_waiver) {
+        amount = 0;
+        benefitApplied = true;
+        enrollmentId = activeSubscription.enrollment_id;
+        console.log(`✅ Fee waiver applied from subscription ${enrollmentId}`);
+      }
+
+      if (is_retry && benefits.retries) {
+        const { data: previousChallenges } = await supabase
+          .from('user_challenges')
+          .select('retry_attempt')
+          .eq('user_id', user_id)
+          .eq('challenge_type_id', challenge.id)
+          .eq('account_size', account_size)
+          .order('retry_attempt', { ascending: false })
+          .limit(1);
+
+        retryAttempt = previousChallenges && previousChallenges.length > 0 
+          ? (previousChallenges[0].retry_attempt || 0) + 1 
+          : 1;
+
+        if (benefits.retries === 'unlimited') {
+          amount = 0;
+          benefitApplied = true;
+          enrollmentId = activeSubscription.enrollment_id;
+          console.log(`✅ Unlimited retry benefit applied (attempt ${retryAttempt})`);
+        } else if (typeof benefits.retries === 'number' && retryAttempt <= benefits.retries) {
+          amount = 0;
+          benefitApplied = true;
+          enrollmentId = activeSubscription.enrollment_id;
+          console.log(`✅ Retry benefit applied (${retryAttempt}/${benefits.retries})`);
+        }
+      }
+    }
+
+    const challengeData = {
+      user_id,
+      challenge_type_id: challenge.id,
+      account_size,
+      amount_paid: amount,
+      status: 'active',
+      start_date: new Date().toISOString(),
+      enrollment_id: enrollmentId,
+      retry_attempt: retryAttempt,
+      benefit_applied: benefitApplied
+    };
+
     const { data: userChallenge, error } = await supabase
       .from('user_challenges')
-      .insert({
-        user_id,
-        challenge_type_id: challenge.id,
-        account_size,
-        amount_paid: amount,
-        status: 'active',
-        start_date: new Date().toISOString()
-      })
+      .insert(challengeData)
       .select()
       .single();
 
     if (error) throw error;
 
-    res.json({ success: true, data: userChallenge });
+    if (benefitApplied && enrollmentId) {
+      const benefitType = is_retry ? 'retry' : 'fee_waiver';
+      await subscriptionService.consumeBenefit(enrollmentId, userChallenge.id, benefitType);
+      
+      await supabase.from('audit_logs').insert({
+        user_id,
+        action: 'subscription_benefit_used',
+        resource_type: 'user_challenge',
+        resource_id: userChallenge.id,
+        details: {
+          enrollment_id: enrollmentId,
+          benefit_type: benefitType,
+          retry_attempt: retryAttempt,
+          amount_saved: pricing.discount_price
+        }
+      });
+    }
+
+    const vipMembership = await subscriptionService.getVIPMembership(user_id);
+    if (vipMembership) {
+      console.log(`👑 VIP ${vipMembership.tier} tier perks available`);
+    }
+
+    res.json({
+      success: true,
+      data: userChallenge,
+      subscription_applied: benefitApplied,
+      amount_charged: amount,
+      original_amount: pricing.discount_price,
+      vip_tier: vipMembership?.tier || null
+    });
   } catch (error) {
     console.error('Error creating challenge:', error);
     res.status(500).json({ success: false, error: error.message });
