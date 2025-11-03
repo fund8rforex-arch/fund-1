@@ -272,5 +272,164 @@ export const apiService = {
     } catch (error: any) {
       return { success: false, error: error.message };
     }
+  },
+
+  // Subscription Management
+  async getSubscriptionPlans() {
+    try {
+      const { data, error } = await supabase
+        .from('subscription_plans')
+        .select('*')
+        .eq('is_active', true)
+        .order('display_order', { ascending: true });
+
+      if (error) throw error;
+
+      return {
+        success: true,
+        plans: data || []
+      };
+    } catch (error: any) {
+      return { success: false, error: error.message };
+    }
+  },
+
+  async getUserSubscriptions(userId: string) {
+    try {
+      const { data, error } = await supabase.rpc('get_user_active_subscriptions', {
+        p_user_id: userId
+      });
+
+      if (error) throw error;
+
+      return {
+        success: true,
+        subscriptions: data || []
+      };
+    } catch (error: any) {
+      console.error('Get subscriptions error:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  async purchaseSubscription(userId: string, planId: string, paymentDetails: any) {
+    try {
+      const { data: plan, error: planError } = await supabase
+        .from('subscription_plans')
+        .select('*')
+        .eq('id', planId)
+        .single();
+
+      if (planError) throw planError;
+      if (!plan) throw new Error('Subscription plan not found');
+
+      const endDate = new Date();
+      endDate.setMonth(endDate.getMonth() + plan.duration_months);
+
+      const { data: subscription, error } = await supabase
+        .from('subscriptions')
+        .insert({
+          user_id: userId,
+          plan_id: planId,
+          plan_code: plan.plan_code,
+          status: 'active',
+          end_date: endDate.toISOString(),
+          amount_paid: paymentDetails.amount || plan.total_price,
+          payment_method: paymentDetails.payment_method,
+          transaction_id: paymentDetails.transaction_id,
+          unlimited_retries: plan.unlimited_retries,
+          max_retries: plan.max_retries,
+          included_challenges: plan.included_challenges,
+          included_benefits: plan.included_benefits,
+          features: plan.features
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      // Create transaction record
+      await supabase
+        .from('transactions')
+        .insert({
+          user_id: userId,
+          transaction_type: 'SUBSCRIPTION',
+          amount: paymentDetails.amount || plan.total_price,
+          currency: 'USD',
+          payment_method: paymentDetails.payment_method,
+          payment_status: 'completed',
+          transaction_id: paymentDetails.transaction_id,
+          notes: `Subscription: ${plan.plan_name}`,
+          completed_at: new Date().toISOString()
+        });
+
+      return {
+        success: true,
+        subscription
+      };
+    } catch (error: any) {
+      return { success: false, error: error.message };
+    }
+  },
+
+  async cancelSubscription(userId: string, subscriptionId: string) {
+    try {
+      const { data, error } = await supabase
+        .from('subscriptions')
+        .update({
+          status: 'cancelled',
+          cancelled_at: new Date().toISOString(),
+          auto_renew: false
+        })
+        .eq('id', subscriptionId)
+        .eq('user_id', userId)
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      return {
+        success: true,
+        subscription: data
+      };
+    } catch (error: any) {
+      return { success: false, error: error.message };
+    }
+  },
+
+  async incrementSubscriptionRetry(userId: string, subscriptionId: string) {
+    try {
+      const { data, error } = await supabase
+        .from('subscriptions')
+        .select('retries_used, unlimited_retries, max_retries')
+        .eq('id', subscriptionId)
+        .eq('user_id', userId)
+        .single();
+
+      if (error) throw error;
+      if (!data) throw new Error('Subscription not found');
+
+      if (!data.unlimited_retries && data.max_retries && data.retries_used >= data.max_retries) {
+        throw new Error('Retry limit reached');
+      }
+
+      const { data: updated, error: updateError } = await supabase
+        .from('subscriptions')
+        .update({
+          retries_used: data.retries_used + 1
+        })
+        .eq('id', subscriptionId)
+        .select()
+        .single();
+
+      if (updateError) throw updateError;
+
+      return {
+        success: true,
+        subscription: updated
+      };
+    } catch (error: any) {
+      return { success: false, error: error.message };
+    }
   }
 };
